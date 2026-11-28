@@ -6,8 +6,8 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
   liveRenders: { count: 0 },
-  dockRenders: { count: 0 },
-  exploreRenders: { count: 0 },
+  railRenders: { count: 0 },
+  drawerRenders: { count: 0 },
   reveal: { current: null as (() => void) | null },
   onModeChange: { current: null as ((mode: 'layers' | 'flows') => void) | null },
   viewer: {
@@ -57,24 +57,24 @@ vi.mock('../components/viewer/live-viewer', () => ({
   useViewerPanels: () => mocks.panels,
 }));
 
-vi.mock('../components/workbench/workbench-dock', () => ({
-  WorkbenchDock: () => {
-    mocks.dockRenders.count += 1;
-    return <div data-testid="workbench-dock" />;
-  },
-}));
-
-vi.mock('../components/workbench/explore-panel', () => ({
-  ExplorePanel: ({
+vi.mock('../components/workbench/workbench-rail', () => ({
+  WorkbenchRail: ({
     mode,
     onModeChange,
   }: {
     readonly mode: 'layers' | 'flows';
     readonly onModeChange: (mode: 'layers' | 'flows') => void;
   }) => {
-    mocks.exploreRenders.count += 1;
+    mocks.railRenders.count += 1;
     mocks.onModeChange.current = onModeChange;
-    return <div data-testid="explore-panel" data-mode={mode} />;
+    return <div data-testid="workbench-rail" data-mode={mode} />;
+  },
+}));
+
+vi.mock('../components/workbench/workbench-drawer', () => ({
+  WorkbenchDrawer: ({ title }: { readonly title: string }) => {
+    mocks.drawerRenders.count += 1;
+    return <div data-testid="workbench-drawer" data-title={title} />;
   },
 }));
 
@@ -87,7 +87,7 @@ let WorkbenchClient: WorkbenchClientComponent;
 let root: Root | null = null;
 let container: HTMLDivElement | null = null;
 let workbench: HTMLDivElement | null = null;
-let tour: HTMLElement | null = null;
+let rail: HTMLElement | null = null;
 let commits = 0;
 
 function required<T>(value: T | null): T {
@@ -98,16 +98,16 @@ function required<T>(value: T | null): T {
 async function renderWorkbench(): Promise<void> {
   workbench = document.createElement('div');
   workbench.dataset.siteWorkbench = '';
-  workbench.innerHTML = '<div data-site-dock=""></div><div data-site-tour=""></div>';
+  workbench.innerHTML = '<div data-site-rail=""></div><div data-site-drawer-slot=""></div>';
   document.body.append(workbench);
   container = document.createElement('div');
   document.body.append(container);
   root = createRoot(container);
-  tour = required(workbench.querySelector<HTMLElement>('[data-site-tour]'));
+  rail = required(workbench.querySelector<HTMLElement>('[data-site-rail]'));
 
   const targets = {
-    dock: required(workbench.querySelector<HTMLElement>('[data-site-dock]')),
-    tour,
+    rail,
+    drawer: required(workbench.querySelector<HTMLElement>('[data-site-drawer-slot]')),
   };
 
   await act(async () => {
@@ -126,8 +126,8 @@ async function renderWorkbench(): Promise<void> {
 
 beforeEach(async () => {
   mocks.liveRenders.count = 0;
-  mocks.dockRenders.count = 0;
-  mocks.exploreRenders.count = 0;
+  mocks.railRenders.count = 0;
+  mocks.drawerRenders.count = 0;
   mocks.reveal.current = null;
   mocks.onModeChange.current = null;
   commits = 0;
@@ -142,7 +142,7 @@ afterEach(async () => {
   container = null;
   workbench?.remove();
   workbench = null;
-  tour = null;
+  rail = null;
 });
 
 describe('eager render lanes', () => {
@@ -151,26 +151,27 @@ describe('eager render lanes', () => {
 
     expect(commits).toBe(1);
     expect(mocks.liveRenders.count).toBe(1);
-    expect(mocks.dockRenders.count).toBe(1);
-    expect(mocks.exploreRenders.count).toBe(1);
-    expect(tour?.hasAttribute('data-site-explore-live')).toBe(true);
+    expect(mocks.railRenders.count).toBe(1);
+    expect(mocks.drawerRenders.count).toBe(1);
+    expect(rail?.hasAttribute('data-site-rail-live')).toBe(true);
 
     await act(async () => mocks.reveal.current?.());
 
     expect(commits).toBe(2);
     expect(mocks.liveRenders.count).toBe(1);
-    expect(mocks.dockRenders.count).toBe(1);
-    expect(mocks.exploreRenders.count).toBe(1);
+    expect(mocks.railRenders.count).toBe(1);
+    expect(mocks.drawerRenders.count).toBe(1);
   });
 
-  test('an explore interaction still re-renders the panel', async () => {
+  test('a mode change still re-renders the rail and the drawer', async () => {
     await renderWorkbench();
     await act(async () => mocks.reveal.current?.());
 
     await act(async () => mocks.onModeChange.current?.('flows'));
 
-    expect(mocks.exploreRenders.count).toBe(2);
-    expect(tour?.querySelector('[data-testid="explore-panel"]')?.getAttribute('data-mode')).toBe(
+    expect(mocks.railRenders.count).toBe(2);
+    expect(mocks.drawerRenders.count).toBe(2);
+    expect(rail?.querySelector('[data-testid="workbench-rail"]')?.getAttribute('data-mode')).toBe(
       'flows',
     );
   });

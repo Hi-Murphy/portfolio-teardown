@@ -57,7 +57,7 @@ export function LayersPanel({ layers, focusedLayerId, onToggleLayer }: LayersPan
           <ul
             data-site-layer-parts=""
             aria-label={`Parts in ${focused.name}`}
-            className="mt-3 grid gap-x-4 gap-y-2 sm:grid-cols-2"
+            className="mt-3 grid gap-y-2"
           >
             {focused.parts.map((part) => (
               <li key={part.id} className="min-w-0 text-xs leading-snug">

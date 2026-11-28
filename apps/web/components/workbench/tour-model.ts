@@ -107,3 +107,62 @@ export function jumpSequence(stepIndex: number, resume: boolean): readonly TourJ
 
   return ['stop', ...steps, ...(resume ? (['play'] as const) : [])];
 }
+
+export type ExploreMode = 'layers' | 'flows';
+
+export interface RailPositionInput {
+  readonly mode: ExploreMode;
+  readonly layers: readonly LayerModel[];
+  readonly focusedLayerId: string | null;
+  readonly flow: TourFlow | undefined;
+  readonly status: TourModelStatus;
+  readonly step: number;
+}
+
+/** The rail's "where am I" slot: `step / total` (or `layer / total`) plus `layer › component`. */
+export interface RailPosition {
+  readonly count: string | null;
+  readonly label: string;
+}
+
+export function layerOfComponent(
+  layers: readonly LayerModel[],
+  componentId: string,
+): LayerModel | undefined {
+  return layers.find((layer) => layer.parts.some((part) => part.id === componentId));
+}
+
+export function railPosition({
+  mode,
+  layers,
+  focusedLayerId,
+  flow,
+  status,
+  step,
+}: RailPositionInput): RailPosition {
+  if (mode === 'layers') {
+    const index = layers.findIndex((layer) => layer.id === focusedLayerId);
+    const focused = layers[index];
+
+    return focused === undefined
+      ? { count: null, label: `${layers.length} layers` }
+      : { count: `${index + 1}/${layers.length}`, label: focused.name };
+  }
+
+  const total = flow?.steps.length ?? 0;
+  const current = status === 'idle' ? undefined : tourStepAt(flow, step);
+
+  if (flow === undefined || current === undefined) {
+    return {
+      count: null,
+      label: flow === undefined ? `${total} steps` : `${total} steps · ${flow.title}`,
+    };
+  }
+
+  const layer = layerOfComponent(layers, current.id);
+
+  return {
+    count: `${current.index + 1}/${total}`,
+    label: layer === undefined ? current.name : `${layer.name} › ${current.name}`,
+  };
+}

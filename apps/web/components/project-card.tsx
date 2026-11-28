@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Project } from 'xploder';
 
 import type { ProjectCardModel } from '../content/projects';
+import { ExternalLink } from './external-link';
 import { TechChipList } from './tech-chip-list';
 import { TeardownPoster } from './teardown-poster';
 
@@ -96,12 +97,12 @@ export function ProjectCard(props: ProjectCardProps) {
         </div>
         <TechChipList chips={model.chips} />
         {sourceLink === undefined ? null : (
-          <a
+          <ExternalLink
             href={sourceLink.url}
             className="relative z-10 inline-flex min-h-11 w-fit items-center text-sm font-medium text-fg underline decoration-line underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             {sourceLink.label}
-          </a>
+          </ExternalLink>
         )}
       </div>
     </article>

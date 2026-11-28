@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import { SITE } from '../content/site';
+import { ExternalLink } from './external-link';
 import { GitHubIcon, LinkedInIcon, LogoGlyph, MailIcon } from './icons';
 
 const BUILD_YEAR = new Date().getFullYear();
@@ -41,25 +42,25 @@ export function SiteFooter() {
             </p>
             <ul className="mt-2 flex flex-col">
               <li>
-                <a href={`mailto:${SITE.identity.email}`} className={FOOTER_LINK_CLASS}>
+                <ExternalLink href={`mailto:${SITE.identity.email}`} className={FOOTER_LINK_CLASS}>
                   <MailIcon />
                   <span>{SITE.identity.email}</span>
-                </a>
+                </ExternalLink>
               </li>
               {githubLink?.url ? (
                 <li>
-                  <a href={githubLink.url} className={FOOTER_LINK_CLASS}>
+                  <ExternalLink href={githubLink.url} className={FOOTER_LINK_CLASS}>
                     <GitHubIcon />
                     <span>{githubLink.label}</span>
-                  </a>
+                  </ExternalLink>
                 </li>
               ) : null}
               {linkedInLink?.url ? (
                 <li>
-                  <a href={linkedInLink.url} className={FOOTER_LINK_CLASS}>
+                  <ExternalLink href={linkedInLink.url} className={FOOTER_LINK_CLASS}>
                     <LinkedInIcon />
                     <span>{linkedInLink.label}</span>
-                  </a>
+                  </ExternalLink>
                 </li>
               ) : null}
             </ul>

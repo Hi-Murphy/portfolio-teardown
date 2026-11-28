@@ -2,6 +2,7 @@ import Link from 'next/link';
 
 import { ThemeToggle } from '../app/theme-toggle';
 import { SITE } from '../content/site';
+import { ExternalLink } from './external-link';
 import { GitHubIcon, LinkedInIcon, LogoGlyph } from './icons';
 import { NavProjectsLink } from './nav-projects-link';
 
@@ -41,18 +42,16 @@ export function SiteNav() {
             </Link>
             <span aria-hidden="true" className="mx-1 h-5 w-px shrink-0 bg-line/30" />
             {githubLink?.url ? (
-              <a href={githubLink.url} aria-label={githubLink.label} className={SOCIAL_LINK_CLASS}>
+              <ExternalLink href={githubLink.url} className={SOCIAL_LINK_CLASS}>
                 <GitHubIcon />
-              </a>
+                <span className="sr-only">{githubLink.label}</span>
+              </ExternalLink>
             ) : null}
             {linkedInLink?.url ? (
-              <a
-                href={linkedInLink.url}
-                aria-label={linkedInLink.label}
-                className={SOCIAL_LINK_CLASS}
-              >
+              <ExternalLink href={linkedInLink.url} className={SOCIAL_LINK_CLASS}>
                 <LinkedInIcon />
-              </a>
+                <span className="sr-only">{linkedInLink.label}</span>
+              </ExternalLink>
             ) : null}
           </div>
           <span className="sm:ml-1">

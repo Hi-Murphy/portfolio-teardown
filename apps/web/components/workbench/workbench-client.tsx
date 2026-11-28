@@ -1,6 +1,15 @@
 'use client';
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+} from 'react';
 import { createPortal } from 'react-dom';
 
 import { getProject } from '../../content/projects';
@@ -8,13 +17,22 @@ import { SITE_REGISTRY } from '../../content/tech-registry';
 import { LIVE_CLASS } from '../hero/hero-classes';
 import { dropTabStopInsideCanvas, ProjectOutline } from '../project-outline';
 import { LiveViewer, useLiveViewer, useViewerPanels } from '../viewer/live-viewer';
-import { ExplorePanel, type ExploreMode } from './explore-panel';
-import { buildLayerModels, buildTourFlows, jumpSequence } from './tour-model';
-import { WorkbenchDock } from './workbench-dock';
+import { LayersPanel } from './layers-panel';
+import {
+  buildLayerModels,
+  buildTourFlows,
+  findTourFlow,
+  jumpSequence,
+  railPosition,
+  type ExploreMode,
+} from './tour-model';
+import { TourPanel } from './tour-panel';
+import { WorkbenchDrawer } from './workbench-drawer';
+import { WorkbenchRail } from './workbench-rail';
 
 export interface WorkbenchPortalTargets {
-  readonly dock: HTMLElement | null;
-  readonly tour: HTMLElement | null;
+  readonly rail: HTMLElement | null;
+  readonly drawer: HTMLElement | null;
 }
 
 export interface WorkbenchClientProps {
@@ -36,11 +54,14 @@ export function WorkbenchClient({ slug, targets }: WorkbenchClientProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const [liveState, setLiveState] = useState<'loading' | 'revealed'>('loading');
   const [exploreMode, setExploreMode] = useState<ExploreMode>('layers');
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const drawerId = useId();
+  const drawerTriggerRef = useRef<HTMLButtonElement>(null);
   const reveal = useCallback(() => setLiveState('revealed'), []);
 
   useLayoutEffect(() => {
-    targets.tour?.setAttribute('data-site-explore-live', '');
-  }, [targets.tour]);
+    targets.rail?.setAttribute('data-site-rail-live', '');
+  }, [targets.rail]);
 
   useEffect(() => {
     if (rootRef.current?.querySelector('[data-xploder-webgl="unavailable"]') === null) return;
@@ -73,22 +94,22 @@ export function WorkbenchClient({ slug, targets }: WorkbenchClientProps) {
 
   const restartTour = useCallback(() => jumpToStep(0), [jumpToStep]);
 
-  const togglePlayback = useCallback(() => {
-    if (viewer.tour.status === 'playing') viewer.actions.pauseTour();
-    else viewer.actions.play();
-  }, [viewer.actions, viewer.tour.status]);
+  const toggleDrawer = useCallback(() => setDrawerOpen((open) => !open), []);
 
-  const toggleTarget = useCallback(() => {
-    if (exploreMode === 'flows') return;
+  const closeDrawer = useCallback(() => {
+    setDrawerOpen(false);
+    drawerTriggerRef.current?.focus();
+  }, []);
 
-    if (viewer.target === 'imploded') {
-      viewer.actions.explode();
-      return;
-    }
+  const onDrawerKeyDown = useCallback(
+    (event: KeyboardEvent<HTMLElement>) => {
+      if (event.key !== 'Escape' || !drawerOpen) return;
 
-    if (viewer.tour.status === 'playing') viewer.actions.pauseTour();
-    viewer.actions.implode();
-  }, [exploreMode, viewer.actions, viewer.target, viewer.tour.status]);
+      event.stopPropagation();
+      closeDrawer();
+    },
+    [closeDrawer, drawerOpen],
+  );
 
   const changeExploreMode = useCallback(
     (next: ExploreMode) => {
@@ -105,6 +126,25 @@ export function WorkbenchClient({ slug, targets }: WorkbenchClientProps) {
     },
     [exploreMode, viewer.actions, viewer.target],
   );
+
+  const togglePlayback = useCallback(() => {
+    if (exploreMode === 'layers') changeExploreMode('flows');
+
+    if (viewer.tour.status === 'playing') viewer.actions.pauseTour();
+    else viewer.actions.play();
+  }, [changeExploreMode, exploreMode, viewer.actions, viewer.tour.status]);
+
+  const toggleTarget = useCallback(() => {
+    if (exploreMode === 'flows') return;
+
+    if (viewer.target === 'imploded') {
+      viewer.actions.explode();
+      return;
+    }
+
+    if (viewer.tour.status === 'playing') viewer.actions.pauseTour();
+    viewer.actions.implode();
+  }, [exploreMode, viewer.actions, viewer.target, viewer.tour.status]);
 
   const ariaLabel = `${project.meta.name} architecture view`;
   const liveViewer = useMemo(
@@ -131,34 +171,72 @@ export function WorkbenchClient({ slug, targets }: WorkbenchClientProps) {
     [ariaLabel, panels, project, reveal, viewer],
   );
 
-  const dockPortal = useMemo(
+  const tourFlow = findTourFlow(tourFlows, viewer.tour.flowId);
+  const position = useMemo(
     () =>
-      targets.dock === null
+      railPosition({
+        mode: exploreMode,
+        layers,
+        focusedLayerId: viewer.focus.layerId,
+        flow: tourFlow,
+        status: viewer.tour.status,
+        step: viewer.tour.step,
+      }),
+    [exploreMode, layers, tourFlow, viewer.focus.layerId, viewer.tour.status, viewer.tour.step],
+  );
+  const railPortal = useMemo(
+    () =>
+      targets.rail === null
         ? null
         : createPortal(
-            <WorkbenchDock
-              target={viewer.target}
+            <WorkbenchRail
+              position={position}
+              drawerOpen={drawerOpen}
+              drawerId={drawerId}
+              drawerTriggerRef={drawerTriggerRef}
+              onToggleDrawer={toggleDrawer}
+              onDrawerKeyDown={onDrawerKeyDown}
+              mode={exploreMode}
+              onModeChange={changeExploreMode}
+              status={viewer.tour.status}
+              step={viewer.tour.step}
+              total={tourFlow?.steps.length ?? 0}
+              canPlay={tourFlows.length > 0}
+              onPrevious={previousStep}
+              onTogglePlayback={togglePlayback}
+              onNext={nextStep}
               can={viewer.can}
-              caseStudyOpen={panels.state.kind === 'caseStudy'}
-              caseStudyControlsId={panels.ids.caseStudy}
-              flowsActive={exploreMode === 'flows'}
-              onToggle={toggleTarget}
               onRotateLeft={viewer.actions.rotateLeft}
               onRotateRight={viewer.actions.rotateRight}
               onZoomOut={viewer.actions.zoomOut}
               onZoomReset={viewer.actions.zoomReset}
               onZoomIn={viewer.actions.zoomIn}
+              caseStudyOpen={panels.state.kind === 'caseStudy'}
+              caseStudyControlsId={panels.ids.caseStudy}
               onToggleCaseStudy={panels.actions.toggleCaseStudy}
+              target={viewer.target}
+              onToggle={toggleTarget}
             />,
-            targets.dock,
+            targets.rail,
           ),
     [
+      changeExploreMode,
+      drawerId,
+      drawerOpen,
       exploreMode,
+      nextStep,
+      onDrawerKeyDown,
       panels.actions.toggleCaseStudy,
       panels.ids.caseStudy,
       panels.state.kind,
-      targets.dock,
+      position,
+      previousStep,
+      targets.rail,
+      toggleDrawer,
+      togglePlayback,
       toggleTarget,
+      tourFlow?.steps.length,
+      tourFlows.length,
       viewer.actions.rotateLeft,
       viewer.actions.rotateRight,
       viewer.actions.zoomIn,
@@ -166,43 +244,53 @@ export function WorkbenchClient({ slug, targets }: WorkbenchClientProps) {
       viewer.actions.zoomReset,
       viewer.can,
       viewer.target,
+      viewer.tour.status,
+      viewer.tour.step,
     ],
   );
-  const tourPortal = useMemo(
+  const drawerPortal = useMemo(
     () =>
-      targets.tour === null
+      targets.drawer === null
         ? null
         : createPortal(
-            <ExplorePanel
-              mode={exploreMode}
-              onModeChange={changeExploreMode}
-              layers={layers}
-              focusedLayerId={viewer.focus.layerId}
-              onToggleLayer={viewer.actions.toggleFocus}
-              flows={tourFlows}
-              flowId={viewer.tour.flowId}
-              status={viewer.tour.status}
-              step={viewer.tour.step}
-              onSelectFlow={viewer.actions.selectFlow}
-              onTogglePlayback={togglePlayback}
-              onPrevious={previousStep}
-              onNext={nextStep}
-              onRestart={restartTour}
-              onJump={jumpToStep}
-              onHighlight={viewer.actions.highlight}
-            />,
-            targets.tour,
+            <WorkbenchDrawer
+              id={drawerId}
+              open={drawerOpen}
+              title={exploreMode === 'layers' ? 'Layers' : 'Flows'}
+              onClose={closeDrawer}
+              onKeyDown={onDrawerKeyDown}
+            >
+              {exploreMode === 'layers' ? (
+                <LayersPanel
+                  layers={layers}
+                  focusedLayerId={viewer.focus.layerId}
+                  onToggleLayer={viewer.actions.toggleFocus}
+                />
+              ) : (
+                <TourPanel
+                  flows={tourFlows}
+                  flowId={viewer.tour.flowId}
+                  status={viewer.tour.status}
+                  step={viewer.tour.step}
+                  onSelectFlow={viewer.actions.selectFlow}
+                  onRestart={restartTour}
+                  onJump={jumpToStep}
+                  onHighlight={viewer.actions.highlight}
+                />
+              )}
+            </WorkbenchDrawer>,
+            targets.drawer,
           ),
     [
-      changeExploreMode,
+      closeDrawer,
+      drawerId,
+      drawerOpen,
       exploreMode,
       jumpToStep,
       layers,
-      nextStep,
-      previousStep,
+      onDrawerKeyDown,
       restartTour,
-      targets.tour,
-      togglePlayback,
+      targets.drawer,
       tourFlows,
       viewer.actions.highlight,
       viewer.actions.selectFlow,
@@ -226,8 +314,8 @@ export function WorkbenchClient({ slug, targets }: WorkbenchClientProps) {
       >
         {liveViewer}
       </div>
-      {dockPortal}
-      {tourPortal}
+      {railPortal}
+      {drawerPortal}
     </>
   );
 }

@@ -30,6 +30,8 @@ jobs:
       - run: pnpm build
       - name: Fixture exclusion
         run: pnpm --filter web exec vitest run test/fixture-exclusion.test.ts
+      - name: External link audit
+        run: pnpm --filter web exec vitest run test/external-links.test.tsx
 
   secrets:
     name: secrets (gitleaks)

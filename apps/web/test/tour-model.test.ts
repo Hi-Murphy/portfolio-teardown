@@ -2,17 +2,18 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, test } from 'vitest';
 
-import { ExplorePanel } from '../components/workbench/explore-panel';
-import { ExploreView } from '../components/workbench/explore-view';
+import { LayersPanel } from '../components/workbench/layers-panel';
 import { TourPanel } from '../components/workbench/tour-panel';
-import { WorkbenchDock } from '../components/workbench/workbench-dock';
 import {
   buildLayerModels,
   buildTourFlows,
   findTourFlow,
   jumpSequence,
+  railPosition,
   tourStepAt,
 } from '../components/workbench/tour-model';
+import { WorkbenchDrawer } from '../components/workbench/workbench-drawer';
+import { WorkbenchRail, type WorkbenchRailProps } from '../components/workbench/workbench-rail';
 
 const PROJECT = {
   layers: [
@@ -116,6 +117,30 @@ describe('tour model', () => {
     expect(jumpSequence(2, true)).toEqual(['stop', 'step', 'step', 'step', 'play']);
   });
 
+  test('the rail position reads layer or step / total plus layer › component', () => {
+    const layers = buildLayerModels(PROJECT);
+    const flow = findTourFlow(buildTourFlows(PROJECT), 'main');
+    const base = { layers, focusedLayerId: null, flow, status: 'idle', step: 0 } as const;
+
+    expect(railPosition({ ...base, mode: 'layers' })).toEqual({ count: null, label: '2 layers' });
+    expect(railPosition({ ...base, mode: 'layers', focusedLayerId: 'core' })).toEqual({
+      count: '2/2',
+      label: 'Core',
+    });
+    expect(railPosition({ ...base, mode: 'flows' })).toEqual({
+      count: null,
+      label: '3 steps · Alpha → Gamma',
+    });
+    expect(railPosition({ ...base, mode: 'flows', status: 'playing', step: 2 })).toEqual({
+      count: '3/3',
+      label: 'Core › Gamma',
+    });
+    expect(railPosition({ ...base, mode: 'flows', status: 'paused', step: 1 })).toEqual({
+      count: '2/3',
+      label: 'UI › Beta',
+    });
+  });
+
   test('a single flow renders the route header without a chooser', () => {
     const html = renderToStaticMarkup(
       createElement(TourPanel, {
@@ -124,9 +149,6 @@ describe('tour model', () => {
         status: 'idle',
         step: 0,
         onSelectFlow: () => undefined,
-        onTogglePlayback: () => undefined,
-        onPrevious: () => undefined,
-        onNext: () => undefined,
         onRestart: () => undefined,
         onJump: () => undefined,
         onHighlight: () => undefined,
@@ -138,140 +160,131 @@ describe('tour model', () => {
     expect(html).toContain('3 steps');
     expect(html).not.toContain('role="group" aria-label="Tour flow"');
     expect(html).not.toContain('Main flow');
+    expect(html).not.toContain('data-site-control="tour-play"');
+    expect(html).toContain('data-site-control="tour-restart"');
   });
 
-  test('the tour has no Exit control and the primary control is icon-only', () => {
-    const props = {
-      flows: buildTourFlows(PROJECT),
-      flowId: 'main',
-      step: 0,
-      onSelectFlow: () => undefined,
-      onTogglePlayback: () => undefined,
-      onPrevious: () => undefined,
-      onNext: () => undefined,
-      onRestart: () => undefined,
-      onJump: () => undefined,
-      onHighlight: () => undefined,
-    } as const;
-    const playing = renderToStaticMarkup(createElement(TourPanel, { ...props, status: 'playing' }));
-    const play = playing.slice(playing.indexOf('data-site-control="tour-play"'));
+  test('the rail is the one control cluster, in the documented keyboard order', () => {
+    const html = renderToStaticMarkup(createElement(WorkbenchRail, railProps()));
+    const order = [
+      'drawer',
+      'mode-layers',
+      'mode-flows',
+      'tour-prev',
+      'tour-play',
+      'tour-next',
+      'rotate-left',
+      'rotate-right',
+      'zoom-out',
+      'zoom-reset',
+      'zoom-in',
+      'case-study',
+      'toggle',
+    ];
+    const controls = [...html.matchAll(/data-site-control="([^"]+)"/g)].map((match) => match[1]);
+
+    expect(controls).toEqual(order);
+    expect(html).toContain('aria-expanded="false"');
+    expect(html).toContain('aria-controls="drawer-test"');
+  });
+
+  test('the play control is icon-only and reflects the tour state', () => {
+    const html = renderToStaticMarkup(
+      createElement(WorkbenchRail, railProps({ mode: 'flows', status: 'playing' })),
+    );
+    const play = html.slice(html.indexOf('data-site-control="tour-play"'));
     const playButton = play.slice(0, play.indexOf('</button>'));
 
-    expect(playing).not.toContain('data-site-control="tour-exit"');
-    expect(playing).not.toContain('Exit tour');
+    expect(html).not.toContain('data-site-control="tour-exit"');
     expect(playButton).toContain('aria-label="Pause tour"');
     expect(playButton).toContain('title="Pause tour"');
     expect(playButton).toContain('aria-pressed="true"');
     expect(playButton).not.toContain('<span');
+    expect(html).toContain('Step 1 of 3');
   });
 
-  test('transport controls render as one cluster in the requested order', () => {
-    const html = renderToStaticMarkup(
-      createElement(TourPanel, {
-        flows: buildTourFlows(PROJECT),
-        flowId: 'main',
-        status: 'playing',
-        step: 0,
-        onSelectFlow: () => undefined,
-        onTogglePlayback: () => undefined,
-        onPrevious: () => undefined,
-        onNext: () => undefined,
-        onRestart: () => undefined,
-        onJump: () => undefined,
-        onHighlight: () => undefined,
-      }),
-    );
-    const controls = ['tour-restart', 'tour-prev', 'tour-play', 'tour-next'].map((control) =>
-      html.indexOf(`data-site-control="${control}"`),
-    );
+  test('the rail defaults to Layers and step controls wait for a tour', () => {
+    const html = renderToStaticMarkup(createElement(WorkbenchRail, railProps()));
+    const layers = html.slice(html.indexOf('data-site-control="mode-layers"'));
+    const prev = html.slice(html.indexOf('data-site-control="tour-prev"'));
 
-    expect(html).toContain('data-site-tour-transport');
-    expect(controls.every((index) => index >= 0)).toBe(true);
-    expect(controls).toEqual([...controls].sort((left, right) => left - right));
-    expect(html).toContain('aria-label="Pause tour"');
-    expect(html).toContain('aria-pressed="true"');
+    expect(layers.slice(0, layers.indexOf('>'))).toContain('aria-pressed="true"');
+    expect(prev.slice(0, prev.indexOf('>'))).toContain('disabled=""');
+    expect(html).toContain('2 layers');
   });
 
-  test('the Explore card defaults to the Layers tab and panel', () => {
-    const html = renderToStaticMarkup(
-      createElement(ExplorePanel, {
-        mode: 'layers',
-        onModeChange: () => undefined,
-        layers: buildLayerModels(PROJECT),
-        focusedLayerId: null,
-        onToggleLayer: () => undefined,
-        flows: buildTourFlows(PROJECT),
-        flowId: 'main',
-        status: 'idle',
-        step: 0,
-        onSelectFlow: () => undefined,
-        onTogglePlayback: () => undefined,
-        onPrevious: () => undefined,
-        onNext: () => undefined,
-        onRestart: () => undefined,
-        onJump: () => undefined,
-        onHighlight: () => undefined,
-      }),
+  test('the drawer is closed by default and labelled by its heading', () => {
+    const closed = renderToStaticMarkup(
+      createElement(
+        WorkbenchDrawer,
+        {
+          id: 'drawer-test',
+          open: false,
+          title: 'Layers',
+          onClose: () => undefined,
+          onKeyDown: () => undefined,
+        },
+        createElement(LayersPanel, {
+          layers: buildLayerModels(PROJECT),
+          focusedLayerId: null,
+        }),
+      ),
     );
 
-    expect(html).toContain('role="tablist"');
-    expect(html).toContain('aria-label="Explore mode"');
-    expect(html).toContain('data-site-explore-tab="layers"');
-    expect(html).toContain('aria-selected="true"');
-    expect(html).toContain('aria-controls="explore-panel-layers"');
-    expect(html).toContain('role="tabpanel"');
-    expect(html).toContain('id="explore-panel-layers"');
-    expect(html).toContain('id="explore-panel-flows"');
-    expect(html).toContain('aria-controls="explore-panel-flows"');
-    expect(html).not.toContain('data-site-explore-panel="layers" hidden');
-    expect(html).toContain('data-site-explore-panel="flows" hidden=""');
-    expect(html).toContain('data-site-layer-chip="ui"');
-    expect(html).toContain('1 UI');
-    expect(html).toContain('2 parts');
-    expect(html).toContain('Pick a layer to isolate it.');
-  });
-
-  test('the server Explore view renders the initial Layers card without handlers', () => {
-    const html = renderToStaticMarkup(
-      createElement(ExploreView, {
-        mode: 'layers',
-        layers: buildLayerModels(PROJECT),
-        focusedLayerId: null,
-      }),
-    );
-
-    expect(html).toContain('role="tablist"');
-    expect(html).toContain('data-site-explore-tab="layers"');
-    expect(html).toContain('data-site-layer-chip="ui"');
-    expect(html).toContain('Pick a layer to isolate it.');
-    expect(html).toContain('data-site-explore-panel="flows" hidden=""');
-    expect(html).not.toContain('data-site-tour-transport');
+    expect(closed).toContain('id="drawer-test"');
+    expect(closed).toContain('hidden=""');
+    expect(closed).toContain('aria-labelledby="drawer-test-title"');
+    expect(closed).toContain('data-site-control="drawer-close"');
+    expect(closed).toContain('data-site-layer-chip="ui"');
+    expect(closed).toContain('Pick a layer to isolate it.');
   });
 
   test('Flows disables the Implode control and explains how to re-enable it', () => {
-    const html = renderToStaticMarkup(
-      createElement(WorkbenchDock, {
-        target: 'exploded',
-        flowsActive: true,
-        can: { zoomIn: true, zoomOut: true, zoomReset: true },
-        caseStudyOpen: false,
-        caseStudyControlsId: 'case-study-panel',
-        onToggle: () => undefined,
-        onRotateLeft: () => undefined,
-        onRotateRight: () => undefined,
-        onZoomOut: () => undefined,
-        onZoomReset: () => undefined,
-        onZoomIn: () => undefined,
-        onToggleCaseStudy: () => undefined,
-      }),
-    );
+    const html = renderToStaticMarkup(createElement(WorkbenchRail, railProps({ mode: 'flows' })));
     const toggle = html.slice(html.indexOf('data-site-control="toggle"'));
     const toggleButton = toggle.slice(0, toggle.indexOf('</button>'));
 
     expect(toggleButton).toContain('disabled=""');
     expect(toggleButton).toContain('title="Switch to Layers to implode"');
     expect(toggleButton).toContain('aria-describedby="site-implode-hint"');
-    expect(toggleButton).toContain('Implode');
+    expect(toggleButton).toContain('aria-label="Implode teardown"');
     expect(html).toContain('id="site-implode-hint"');
   });
 });
+
+function railProps(overrides: Partial<WorkbenchRailProps> = {}): WorkbenchRailProps {
+  const layers = buildLayerModels(PROJECT);
+  const flow = findTourFlow(buildTourFlows(PROJECT), 'main');
+  const mode = overrides.mode ?? 'layers';
+  const status = overrides.status ?? 'idle';
+
+  return {
+    position: railPosition({ mode, layers, focusedLayerId: null, flow, status, step: 0 }),
+    drawerOpen: false,
+    drawerId: 'drawer-test',
+    drawerTriggerRef: null,
+    onToggleDrawer: () => undefined,
+    onDrawerKeyDown: () => undefined,
+    mode,
+    onModeChange: () => undefined,
+    status,
+    step: 0,
+    total: 3,
+    canPlay: true,
+    onPrevious: () => undefined,
+    onTogglePlayback: () => undefined,
+    onNext: () => undefined,
+    can: { zoomIn: true, zoomOut: true, zoomReset: true },
+    onRotateLeft: () => undefined,
+    onRotateRight: () => undefined,
+    onZoomOut: () => undefined,
+    onZoomReset: () => undefined,
+    onZoomIn: () => undefined,
+    caseStudyOpen: false,
+    caseStudyControlsId: 'case-study-test',
+    onToggleCaseStudy: () => undefined,
+    target: 'exploded',
+    onToggle: () => undefined,
+    ...overrides,
+  };
+}
