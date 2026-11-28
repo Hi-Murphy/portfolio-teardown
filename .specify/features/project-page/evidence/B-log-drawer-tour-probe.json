@@ -1,0 +1,471 @@
+{
+ "path": "/projects/jev-toolkit",
+ "results": [
+  {
+   "scheme": "light",
+   "viewport": "1440x900",
+   "checks": {
+    "closed by default": {
+     "ok": true
+    },
+    "rail button opens": {
+     "ok": true,
+     "detail": {
+      "open": true,
+      "focus": "drawer",
+      "active": null,
+      "drawerHitsCanvas": false,
+      "drawerHitsCallout": false,
+      "calloutSeen": false
+     }
+    },
+    "Escape -> focus rail button": {
+     "ok": true,
+     "detail": {
+      "open": false,
+      "focus": "drawer",
+      "active": null,
+      "drawerHitsCanvas": false,
+      "drawerHitsCallout": false,
+      "calloutSeen": false
+     }
+    },
+    "part opens on its layer, callout not covered": {
+     "ok": true,
+     "detail": {
+      "open": true,
+      "focus": "H2",
+      "active": "handback",
+      "drawerHitsCanvas": false,
+      "drawerHitsCallout": false,
+      "calloutSeen": true
+     }
+    },
+    "Escape -> focus the part": {
+     "ok": true,
+     "detail": {
+      "open": false,
+      "focus": "handback",
+      "active": "handback",
+      "drawerHitsCanvas": false,
+      "drawerHitsCallout": false,
+      "calloutSeen": true
+     }
+    },
+    "layer-tag hover opens": {
+     "ok": true,
+     "detail": {
+      "open": true,
+      "focus": "handback",
+      "active": null,
+      "drawerHitsCanvas": false,
+      "drawerHitsCallout": false,
+      "calloutSeen": false
+     }
+    },
+    "tour start opens": {
+     "ok": true,
+     "detail": {
+      "open": true,
+      "focus": "tour-play",
+      "active": null,
+      "drawerHitsCanvas": false,
+      "drawerHitsCallout": false,
+      "calloutSeen": false
+     }
+    },
+    "AC5 rail matches the tour clock within one frame": {
+     "ok": true,
+     "detail": {
+      "frames": 748,
+      "steps": 8,
+      "total": 8,
+      "mismatchFrames": 0,
+      "longestMismatchRun": 0
+     }
+    }
+   }
+  },
+  {
+   "scheme": "light",
+   "viewport": "768x1024",
+   "checks": {
+    "closed by default": {
+     "ok": true
+    },
+    "rail button opens": {
+     "ok": true,
+     "detail": {
+      "open": true,
+      "focus": "drawer",
+      "active": null,
+      "drawerHitsCanvas": false,
+      "drawerHitsCallout": false,
+      "calloutSeen": false
+     }
+    },
+    "Escape -> focus rail button": {
+     "ok": true,
+     "detail": {
+      "open": false,
+      "focus": "drawer",
+      "active": null,
+      "drawerHitsCanvas": false,
+      "drawerHitsCallout": false,
+      "calloutSeen": false
+     }
+    },
+    "part opens on its layer, callout not covered": {
+     "ok": true,
+     "detail": {
+      "open": true,
+      "focus": "H2",
+      "active": "handback",
+      "drawerHitsCanvas": false,
+      "drawerHitsCallout": false,
+      "calloutSeen": true
+     }
+    },
+    "Escape -> focus the part": {
+     "ok": true,
+     "detail": {
+      "open": false,
+      "focus": "handback",
+      "active": "handback",
+      "drawerHitsCanvas": false,
+      "drawerHitsCallout": false,
+      "calloutSeen": true
+     }
+    },
+    "tour start opens": {
+     "ok": true,
+     "detail": {
+      "open": true,
+      "focus": "tour-play",
+      "active": null,
+      "drawerHitsCanvas": false,
+      "drawerHitsCallout": false,
+      "calloutSeen": false
+     }
+    },
+    "AC5 rail matches the tour clock within one frame": {
+     "ok": true,
+     "detail": {
+      "frames": 756,
+      "steps": 8,
+      "total": 8,
+      "mismatchFrames": 0,
+      "longestMismatchRun": 0
+     }
+    }
+   }
+  },
+  {
+   "scheme": "light",
+   "viewport": "390x844",
+   "checks": {
+    "closed by default": {
+     "ok": true
+    },
+    "rail button opens": {
+     "ok": true,
+     "detail": {
+      "open": true,
+      "focus": "drawer",
+      "active": null,
+      "drawerHitsCanvas": false,
+      "drawerHitsCallout": false,
+      "calloutSeen": false
+     }
+    },
+    "Escape -> focus rail button": {
+     "ok": true,
+     "detail": {
+      "open": false,
+      "focus": "drawer",
+      "active": null,
+      "drawerHitsCanvas": false,
+      "drawerHitsCallout": false,
+      "calloutSeen": false
+     }
+    },
+    "part opens on its layer, callout not covered": {
+     "ok": true,
+     "detail": {
+      "open": true,
+      "focus": "H2",
+      "active": "handback",
+      "drawerHitsCanvas": false,
+      "drawerHitsCallout": false,
+      "calloutSeen": true
+     }
+    },
+    "Escape -> focus the part": {
+     "ok": true,
+     "detail": {
+      "open": false,
+      "focus": "handback",
+      "active": "handback",
+      "drawerHitsCanvas": false,
+      "drawerHitsCallout": false,
+      "calloutSeen": true
+     }
+    },
+    "tour start opens": {
+     "ok": true,
+     "detail": {
+      "open": true,
+      "focus": "tour-play",
+      "active": null,
+      "drawerHitsCanvas": false,
+      "drawerHitsCallout": false,
+      "calloutSeen": false
+     }
+    },
+    "AC5 rail matches the tour clock within one frame": {
+     "ok": true,
+     "detail": {
+      "frames": 756,
+      "steps": 8,
+      "total": 8,
+      "mismatchFrames": 0,
+      "longestMismatchRun": 0
+     }
+    }
+   }
+  },
+  {
+   "scheme": "dark",
+   "viewport": "1440x900",
+   "checks": {
+    "closed by default": {
+     "ok": true
+    },
+    "rail button opens": {
+     "ok": true,
+     "detail": {
+      "open": true,
+      "focus": "drawer",
+      "active": null,
+      "drawerHitsCanvas": false,
+      "drawerHitsCallout": false,
+      "calloutSeen": false
+     }
+    },
+    "Escape -> focus rail button": {
+     "ok": true,
+     "detail": {
+      "open": false,
+      "focus": "drawer",
+      "active": null,
+      "drawerHitsCanvas": false,
+      "drawerHitsCallout": false,
+      "calloutSeen": false
+     }
+    },
+    "part opens on its layer, callout not covered": {
+     "ok": true,
+     "detail": {
+      "open": true,
+      "focus": "H2",
+      "active": "handback",
+      "drawerHitsCanvas": false,
+      "drawerHitsCallout": false,
+      "calloutSeen": true
+     }
+    },
+    "Escape -> focus the part": {
+     "ok": true,
+     "detail": {
+      "open": false,
+      "focus": "handback",
+      "active": "handback",
+      "drawerHitsCanvas": false,
+      "drawerHitsCallout": false,
+      "calloutSeen": true
+     }
+    },
+    "layer-tag hover opens": {
+     "ok": true,
+     "detail": {
+      "open": true,
+      "focus": "handback",
+      "active": null,
+      "drawerHitsCanvas": false,
+      "drawerHitsCallout": false,
+      "calloutSeen": false
+     }
+    },
+    "tour start opens": {
+     "ok": true,
+     "detail": {
+      "open": true,
+      "focus": "tour-play",
+      "active": null,
+      "drawerHitsCanvas": false,
+      "drawerHitsCallout": false,
+      "calloutSeen": false
+     }
+    },
+    "AC5 rail matches the tour clock within one frame": {
+     "ok": true,
+     "detail": {
+      "frames": 757,
+      "steps": 8,
+      "total": 8,
+      "mismatchFrames": 0,
+      "longestMismatchRun": 0
+     }
+    }
+   }
+  },
+  {
+   "scheme": "dark",
+   "viewport": "768x1024",
+   "checks": {
+    "closed by default": {
+     "ok": true
+    },
+    "rail button opens": {
+     "ok": true,
+     "detail": {
+      "open": true,
+      "focus": "drawer",
+      "active": null,
+      "drawerHitsCanvas": false,
+      "drawerHitsCallout": false,
+      "calloutSeen": false
+     }
+    },
+    "Escape -> focus rail button": {
+     "ok": true,
+     "detail": {
+      "open": false,
+      "focus": "drawer",
+      "active": null,
+      "drawerHitsCanvas": false,
+      "drawerHitsCallout": false,
+      "calloutSeen": false
+     }
+    },
+    "part opens on its layer, callout not covered": {
+     "ok": true,
+     "detail": {
+      "open": true,
+      "focus": "H2",
+      "active": "handback",
+      "drawerHitsCanvas": false,
+      "drawerHitsCallout": false,
+      "calloutSeen": true
+     }
+    },
+    "Escape -> focus the part": {
+     "ok": true,
+     "detail": {
+      "open": false,
+      "focus": "handback",
+      "active": "handback",
+      "drawerHitsCanvas": false,
+      "drawerHitsCallout": false,
+      "calloutSeen": true
+     }
+    },
+    "tour start opens": {
+     "ok": true,
+     "detail": {
+      "open": true,
+      "focus": "tour-play",
+      "active": null,
+      "drawerHitsCanvas": false,
+      "drawerHitsCallout": false,
+      "calloutSeen": false
+     }
+    },
+    "AC5 rail matches the tour clock within one frame": {
+     "ok": true,
+     "detail": {
+      "frames": 756,
+      "steps": 8,
+      "total": 8,
+      "mismatchFrames": 0,
+      "longestMismatchRun": 0
+     }
+    }
+   }
+  },
+  {
+   "scheme": "dark",
+   "viewport": "390x844",
+   "checks": {
+    "closed by default": {
+     "ok": true
+    },
+    "rail button opens": {
+     "ok": true,
+     "detail": {
+      "open": true,
+      "focus": "drawer",
+      "active": null,
+      "drawerHitsCanvas": false,
+      "drawerHitsCallout": false,
+      "calloutSeen": false
+     }
+    },
+    "Escape -> focus rail button": {
+     "ok": true,
+     "detail": {
+      "open": false,
+      "focus": "drawer",
+      "active": null,
+      "drawerHitsCanvas": false,
+      "drawerHitsCallout": false,
+      "calloutSeen": false
+     }
+    },
+    "part opens on its layer, callout not covered": {
+     "ok": true,
+     "detail": {
+      "open": true,
+      "focus": "H2",
+      "active": "handback",
+      "drawerHitsCanvas": false,
+      "drawerHitsCallout": false,
+      "calloutSeen": true
+     }
+    },
+    "Escape -> focus the part": {
+     "ok": true,
+     "detail": {
+      "open": false,
+      "focus": "handback",
+      "active": "handback",
+      "drawerHitsCanvas": false,
+      "drawerHitsCallout": false,
+      "calloutSeen": true
+     }
+    },
+    "tour start opens": {
+     "ok": true,
+     "detail": {
+      "open": true,
+      "focus": "tour-play",
+      "active": null,
+      "drawerHitsCanvas": false,
+      "drawerHitsCallout": false,
+      "calloutSeen": false
+     }
+    },
+    "AC5 rail matches the tour clock within one frame": {
+     "ok": true,
+     "detail": {
+      "frames": 756,
+      "steps": 8,
+      "total": 8,
+      "mismatchFrames": 0,
+      "longestMismatchRun": 0
+     }
+    }
+   }
+  }
+ ]
+}

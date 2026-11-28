@@ -28,6 +28,7 @@ export const SITE_STATE_IDS = [
   'project-case-study',
   'project-detail',
   'project-flows-step1',
+  'project-drawer-tour',
   'project-no-webgl',
 ] as const;
 export type SiteStateId = (typeof SITE_STATE_IDS)[number];
@@ -52,6 +53,7 @@ const PROJECT_STATE_IDS = [
   'project-case-study',
   'project-detail',
   'project-flows-step1',
+  'project-drawer-tour',
   'project-no-webgl',
 ] as const satisfies readonly SiteStateId[];
 
@@ -295,7 +297,7 @@ async function prepareState(page: Page, state: SiteStateDefinition): Promise<voi
         .first()
         .waitFor({ state: 'visible', timeout: WAIT_TIMEOUT_MS });
       await page
-        .locator('[data-site-explore-static]')
+        .locator('[data-site-rail-static]')
         .waitFor({ state: 'visible', timeout: WAIT_TIMEOUT_MS });
       await page
         .locator('[data-site-control="explore-3d"]')
@@ -321,10 +323,8 @@ async function prepareState(page: Page, state: SiteStateDefinition): Promise<voi
     }
     case 'project-flows-step1': {
       await waitForProjectReady(page);
-      await page.getByRole('tab', { name: 'Flows', exact: true }).click();
-      await page
-        .locator('[data-site-tour-transport] button[aria-label*="Next"]')
-        .click({ timeout: WAIT_TIMEOUT_MS });
+      await page.locator('[data-site-control="mode-flows"]').click();
+      await page.locator('[data-site-control="tour-next"]').click({ timeout: WAIT_TIMEOUT_MS });
       await page.waitForFunction(
         () =>
           document
@@ -333,6 +333,17 @@ async function prepareState(page: Page, state: SiteStateDefinition): Promise<voi
         undefined,
         { timeout: WAIT_TIMEOUT_MS },
       );
+      break;
+    }
+    case 'project-drawer-tour': {
+      // S21: the detail drawer open on a paused tour step (Flows content, rail position).
+      await waitForProjectReady(page);
+      await page.locator('[data-site-control="mode-flows"]').click();
+      await page.locator('[data-site-control="tour-next"]').click({ timeout: WAIT_TIMEOUT_MS });
+      await page.locator('[data-site-control="drawer"]').click({ timeout: WAIT_TIMEOUT_MS });
+      await page
+        .locator('[data-site-drawer]')
+        .waitFor({ state: 'visible', timeout: WAIT_TIMEOUT_MS });
       break;
     }
     case 'project-no-webgl': {

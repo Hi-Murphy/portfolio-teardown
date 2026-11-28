@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { Connections } from '../../../../components/connections';
+import { ExternalLink } from '../../../../components/external-link';
 import { JsonLd } from '../../../../components/json-ld';
 import { Workbench } from '../../../../components/workbench/workbench';
 import { PROJECT_SLUGS, getProject } from '../../../../content/projects';
@@ -30,62 +31,44 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   return routeMetadata(route);
 }
 
-function projectMetaLine(project: NonNullable<ReturnType<typeof getProject>>): string | undefined {
-  const parts = [project.meta.year?.toString(), project.meta.role].filter(
-    (part): part is string => part !== undefined,
-  );
-
-  return parts.length > 0 ? parts.join(' · ') : undefined;
-}
-
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
   const project = getProject(slug);
 
   if (project === undefined) notFound();
 
-  const metaLine = projectMetaLine(project);
-
   return (
-    <div className="mx-auto w-full max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
+    <div>
       <JsonLd data={projectLd(project)} />
-      <header className="mb-8 flex flex-col gap-4">
+      <div
+        data-site-project-bar=""
+        className="mx-auto flex h-11 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6"
+      >
         <Link
           href="/projects"
-          className="inline-flex min-h-11 w-fit items-center text-sm font-medium text-muted underline decoration-line underline-offset-4 hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="inline-flex min-h-11 w-fit shrink-0 items-center text-sm font-medium text-muted underline decoration-line underline-offset-4 hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           ← All projects
         </Link>
-        <div className="flex flex-col gap-3">
-          <h1 className="text-[clamp(2.25rem,6vw,4rem)] font-semibold leading-none tracking-tight text-fg">
-            {project.meta.name}
-          </h1>
-          {project.meta.tagline === undefined ? null : (
-            <p className="max-w-[62ch] text-lg leading-relaxed text-muted">
-              {project.meta.tagline}
-            </p>
-          )}
-          {metaLine === undefined ? null : (
-            <p className="font-mono text-xs text-muted">{metaLine}</p>
-          )}
-          {project.meta.links.length === 0 ? null : (
-            <ul aria-label="Project links" className="flex flex-wrap gap-x-4 gap-y-2">
-              {project.meta.links.map((link) => (
-                <li key={`${link.label}-${link.url}`}>
-                  <a
-                    href={link.url}
-                    className="inline-flex min-h-11 items-center text-sm font-medium text-fg underline decoration-line underline-offset-4 hover:decoration-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </header>
+        {project.meta.links.length === 0 ? null : (
+          <ul aria-label="Project links" className="flex min-w-0 flex-wrap justify-end gap-x-4">
+            {project.meta.links.map((link) => (
+              <li key={`${link.label}-${link.url}`}>
+                <ExternalLink
+                  href={link.url}
+                  className="inline-flex min-h-11 items-center text-sm font-medium text-fg underline decoration-line underline-offset-4 hover:decoration-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  {link.label}
+                </ExternalLink>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
       <Workbench project={project} />
-      <Connections connections={connectionsFor(slug)} />
+      <div className="mx-auto w-full max-w-6xl px-5 pb-10 sm:px-8 sm:pb-14">
+        <Connections connections={connectionsFor(slug)} />
+      </div>
     </div>
   );
 }

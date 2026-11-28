@@ -299,14 +299,13 @@ const PANEL_READY_SELECTOR = '[data-xploder-ready="true"][data-xploder-panel-rea
 const MAX_TABS_TO_PROXY = 16;
 const TOUR_TIMEOUT_BASE_MS = 15_000;
 const TOUR_STEP_BUDGET_MS = 4_000;
-const LIVE_LAYERS_PANEL_SELECTOR =
-  '[data-site-explore-live] > [data-site-explore] [data-site-layers-panel]';
-const LIVE_LAYER_CHIP_SELECTOR =
-  '[data-site-explore-live] > [data-site-explore] [data-site-layer-chip]';
-const LIVE_LAYER_PARTS_SELECTOR =
-  '[data-site-explore-live] > [data-site-explore] [data-site-layer-parts] li';
-const LIVE_FLOWS_PANEL_SELECTOR =
-  '[data-site-explore-live] > [data-site-explore] [data-site-explore-panel="flows"]';
+// S21: Layers/Flows content lives in the detail drawer; the mode switch and transport in the rail.
+const LIVE_LAYERS_PANEL_SELECTOR = '[data-site-drawer] [data-site-layers-panel]';
+const LIVE_LAYER_CHIP_SELECTOR = '[data-site-drawer] [data-site-layer-chip]';
+const LIVE_LAYER_PARTS_SELECTOR = '[data-site-drawer] [data-site-layer-parts] li';
+const LIVE_FLOWS_PANEL_SELECTOR = '[data-site-drawer] [data-site-tour-panel]';
+const MODE_LAYERS_SELECTOR = '[data-site-control="mode-layers"]';
+const MODE_FLOWS_SELECTOR = '[data-site-control="mode-flows"]';
 
 export interface OutlineCounts {
   readonly present: boolean;
@@ -1213,8 +1212,8 @@ async function readActiveTab(page: Page): Promise<DrillTabStep | null> {
         if (href === '/projects') return 'nav:projects';
         if (href === '/#about') return 'nav:about';
         if (href === '/#contact') return 'nav:contact';
-        if (aria === 'GitHub') return 'nav:github';
-        if (aria === 'LinkedIn') return 'nav:linkedin';
+        if (/github\.com/i.test(href ?? '')) return 'nav:github';
+        if (/linkedin\.com/i.test(href ?? '')) return 'nav:linkedin';
       }
       if (hero !== null && element.closest('[data-hero-loop-slot]') !== null) {
         if (element.tagName === 'BUTTON') return 'hero:pause';
@@ -1291,8 +1290,9 @@ async function readDrillStructure(page: Page): Promise<{
       if (href === '/projects') return 'nav:projects';
       if (href === '/#about') return 'nav:about';
       if (href === '/#contact') return 'nav:contact';
-      if (aria === 'GitHub') return 'nav:github';
-      if (aria === 'LinkedIn') return 'nav:linkedin';
+      // S21: icon links carry visually hidden text, not an aria-label, so key them by href.
+      if (/github\.com/i.test(href ?? '')) return 'nav:github';
+      if (/linkedin\.com/i.test(href ?? '')) return 'nav:linkedin';
       return `nav:unknown:${normalize(element)}`;
     });
     const heroElements = [
@@ -1754,7 +1754,7 @@ async function runHeroGroup(
       await projectPage.waitForTimeout(POSTER_SCAN_MS);
       const projectPoster = await projectPage.evaluate(() => {
         const poster = document.querySelector('[data-site-stage] [data-site-poster]');
-        const staticExplore = document.querySelector<HTMLElement>('[data-site-explore-static]');
+        const staticExplore = document.querySelector<HTMLElement>('[data-site-rail-static]');
         const control = document.querySelector<HTMLElement>('[data-site-control="explore-3d"]');
         const posterRect = poster?.getBoundingClientRect();
         return {
@@ -2362,8 +2362,17 @@ async function closeComponentPanel(page: Page): Promise<void> {
   await page.locator(PANEL_READY_SELECTOR).waitFor({ state: 'detached', timeout: WAIT_TIMEOUT_MS });
 }
 
+async function openDrawer(page: Page): Promise<void> {
+  const trigger = page.locator('[data-site-control="drawer"]');
+
+  if ((await trigger.getAttribute('aria-expanded')) !== 'true') {
+    await trigger.click({ timeout: WAIT_TIMEOUT_MS });
+  }
+  await page.locator('[data-site-drawer]').waitFor({ state: 'visible', timeout: WAIT_TIMEOUT_MS });
+}
+
 async function resetTeardownTour(page: Page): Promise<void> {
-  await page.getByRole('tab', { name: 'Layers', exact: true }).click({ timeout: WAIT_TIMEOUT_MS });
+  await page.locator(MODE_LAYERS_SELECTOR).click({ timeout: WAIT_TIMEOUT_MS });
   await waitForTourState(page, 'idle');
 }
 
@@ -2373,7 +2382,8 @@ async function runTeardownTour(
 ): Promise<TeardownTourResult> {
   const timeoutMs = tourTimeoutMs(flow.path.length);
   await keepPageActive(page);
-  await page.getByRole('tab', { name: 'Flows', exact: true }).click({ timeout: WAIT_TIMEOUT_MS });
+  await page.locator(MODE_FLOWS_SELECTOR).click({ timeout: WAIT_TIMEOUT_MS });
+  await openDrawer(page);
 
   const option = page.locator(`[data-site-tour-flow-option="${flow.id}"]`);
   if ((await option.count()) > 0) {
@@ -2394,7 +2404,7 @@ async function runTeardownTour(
 
   await waitForTourState(page, 'idle');
   await page
-    .locator('[data-site-tour-transport] button[aria-label="Start tour"]')
+    .locator('[data-site-control="tour-play"][aria-label="Start tour"]')
     .click({ timeout: WAIT_TIMEOUT_MS });
   const startedAt = Date.now();
   let ended = true;
@@ -2435,9 +2445,8 @@ async function probeDesktopTeardown(
   try {
     const page = await openPage(context, new URL(projectPath(source), siteBase));
     await activateProjectViewer(page);
-    await page
-      .getByRole('tab', { name: 'Layers', exact: true })
-      .click({ timeout: WAIT_TIMEOUT_MS });
+    await page.locator(MODE_LAYERS_SELECTOR).click({ timeout: WAIT_TIMEOUT_MS });
+    await openDrawer(page);
     await page.locator(LIVE_LAYERS_PANEL_SELECTOR).waitFor({ state: 'visible' });
 
     const layerCount = await page.locator(LIVE_LAYER_CHIP_SELECTOR).count();
@@ -2461,7 +2470,7 @@ async function probeDesktopTeardown(
       ),
     );
 
-    await page.getByRole('tab', { name: 'Flows', exact: true }).click({ timeout: WAIT_TIMEOUT_MS });
+    await page.locator(MODE_FLOWS_SELECTOR).click({ timeout: WAIT_TIMEOUT_MS });
     await page.locator(LIVE_FLOWS_PANEL_SELECTOR).waitFor({ state: 'visible' });
     const flowOptions = await page.locator('[data-site-tour-flow-option]').count();
     const flowHeaders = await page.locator('[data-site-tour-flow-header]').count();

@@ -15,6 +15,7 @@ export interface TourModelProject {
       readonly id: string;
       readonly name?: string;
       readonly summary?: string;
+      readonly links?: readonly { readonly label: string; readonly url: string }[];
     }[];
   }[];
 }
@@ -28,6 +29,7 @@ export interface LayerModel {
     readonly id: string;
     readonly name: string;
     readonly summary: string;
+    readonly links: readonly { readonly label: string; readonly url: string }[];
   }[];
 }
 
@@ -57,6 +59,7 @@ export function buildLayerModels(project: TourModelProject): readonly LayerModel
       id: component.id,
       name: component.name ?? component.id,
       summary: component.summary ?? '',
+      links: component.links ?? [],
     })),
   }));
 }
@@ -106,4 +109,81 @@ export function jumpSequence(stepIndex: number, resume: boolean): readonly TourJ
   const steps = Array.from({ length: stepIndex + 1 }, () => 'step' as const);
 
   return ['stop', ...steps, ...(resume ? (['play'] as const) : [])];
+}
+
+export type ExploreMode = 'layers' | 'flows';
+
+export interface RailPositionInput {
+  readonly mode: ExploreMode;
+  readonly layers: readonly LayerModel[];
+  readonly focusedLayerId: string | null;
+  /** The drawer's context when no layer is isolated: a clicked part or a hovered layer label. */
+  readonly context?: DrawerContext;
+  readonly flow: TourFlow | undefined;
+  readonly status: TourModelStatus;
+  readonly step: number;
+}
+
+/** The rail's "where am I" slot: `step / total` (or `layer / total`) plus `layer › component`. */
+export interface RailPosition {
+  readonly count: string | null;
+  readonly label: string;
+}
+
+export interface DrawerContext {
+  readonly layerId: string | null;
+  readonly partId: string | null;
+}
+
+export const EMPTY_CONTEXT: DrawerContext = { layerId: null, partId: null };
+
+export function layerOfComponent(
+  layers: readonly LayerModel[],
+  componentId: string,
+): LayerModel | undefined {
+  return layers.find((layer) => layer.parts.some((part) => part.id === componentId));
+}
+
+export function railPosition({
+  mode,
+  layers,
+  focusedLayerId,
+  context = EMPTY_CONTEXT,
+  flow,
+  status,
+  step,
+}: RailPositionInput): RailPosition {
+  if (mode === 'layers') {
+    const shownId = focusedLayerId ?? context.layerId;
+    const index = layers.findIndex((layer) => layer.id === shownId);
+    const shown = layers[index];
+    const part =
+      focusedLayerId === null
+        ? shown?.parts.find((candidate) => candidate.id === context.partId)
+        : undefined;
+
+    if (shown === undefined) return { count: null, label: `${layers.length} layers` };
+
+    return {
+      count: `${index + 1}/${layers.length}`,
+      label: part === undefined ? shown.name : `${shown.name} › ${part.name}`,
+    };
+  }
+
+  const total = flow?.steps.length ?? 0;
+  const current = status === 'idle' ? undefined : tourStepAt(flow, step);
+
+  if (flow === undefined || current === undefined) {
+    return {
+      count: null,
+      label: flow === undefined ? `${total} steps` : `${total} steps · ${flow.title}`,
+    };
+  }
+
+  const layer = layerOfComponent(layers, current.id);
+
+  return {
+    count: `${current.index + 1}/${total}`,
+    label: layer === undefined ? current.name : `${layer.name} › ${current.name}`,
+  };
 }

@@ -1,0 +1,649 @@
+{
+  "group": "teardown",
+  "pass": true,
+  "checks": [
+    {
+      "name": "teardown-websocket-inspector-outline-counts",
+      "pass": true,
+      "expected": {
+        "layers": 5,
+        "components": 16
+      },
+      "actual": {
+        "present": true,
+        "layers": 5,
+        "components": 16,
+        "flows": 0
+      }
+    },
+    {
+      "name": "teardown-jev-toolkit-outline-counts",
+      "pass": true,
+      "expected": {
+        "layers": 5,
+        "components": 20
+      },
+      "actual": {
+        "present": true,
+        "layers": 5,
+        "components": 20,
+        "flows": 0
+      }
+    },
+    {
+      "name": "teardown-agent-fleet-outline-counts",
+      "pass": true,
+      "expected": {
+        "layers": 4,
+        "components": 14
+      },
+      "actual": {
+        "present": true,
+        "layers": 4,
+        "components": 14,
+        "flows": 0
+      }
+    },
+    {
+      "name": "teardown-websocket-inspector-layers-light",
+      "pass": true,
+      "expected": {
+        "layers": 5,
+        "parts": 16
+      },
+      "actual": {
+        "layers": 5,
+        "parts": 16,
+        "partsByLayer": [
+          4,
+          4,
+          3,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "teardown-websocket-inspector-flows-light",
+      "pass": true,
+      "expected": 2,
+      "actual": {
+        "options": 2,
+        "headers": 0,
+        "count": 2
+      }
+    },
+    {
+      "name": "teardown-websocket-inspector-panel-light",
+      "pass": true,
+      "expected": true,
+      "actual": {
+        "attached": true,
+        "visible": true
+      }
+    },
+    {
+      "name": "teardown-websocket-inspector-tour-capture-path-light",
+      "pass": true,
+      "expected": {
+        "state": "ended",
+        "position": "Step 7 of 7"
+      },
+      "actual": {
+        "ended": true,
+        "elapsedMs": 11268,
+        "timeoutMs": 43000,
+        "state": "ended",
+        "position": "Step 7 of 7"
+      }
+    },
+    {
+      "name": "teardown-websocket-inspector-tour-inspect-path-light",
+      "pass": true,
+      "expected": {
+        "state": "ended",
+        "position": "Step 7 of 7"
+      },
+      "actual": {
+        "ended": true,
+        "elapsedMs": 11248,
+        "timeoutMs": 43000,
+        "state": "ended",
+        "position": "Step 7 of 7"
+      }
+    },
+    {
+      "name": "teardown-jev-toolkit-layers-light",
+      "pass": true,
+      "expected": {
+        "layers": 5,
+        "parts": 20
+      },
+      "actual": {
+        "layers": 5,
+        "parts": 20,
+        "partsByLayer": [
+          4,
+          4,
+          4,
+          5,
+          3
+        ]
+      }
+    },
+    {
+      "name": "teardown-jev-toolkit-flows-light",
+      "pass": true,
+      "expected": 2,
+      "actual": {
+        "options": 2,
+        "headers": 0,
+        "count": 2
+      }
+    },
+    {
+      "name": "teardown-jev-toolkit-panel-light",
+      "pass": true,
+      "expected": true,
+      "actual": {
+        "attached": true,
+        "visible": true
+      }
+    },
+    {
+      "name": "teardown-jev-toolkit-tour-arm-run-light",
+      "pass": true,
+      "expected": {
+        "state": "ended",
+        "position": "Step 8 of 8"
+      },
+      "actual": {
+        "ended": true,
+        "elapsedMs": 12834,
+        "timeoutMs": 47000,
+        "state": "ended",
+        "position": "Step 8 of 8"
+      }
+    },
+    {
+      "name": "teardown-jev-toolkit-tour-judge-path-light",
+      "pass": true,
+      "expected": {
+        "state": "ended",
+        "position": "Step 4 of 4"
+      },
+      "actual": {
+        "ended": true,
+        "elapsedMs": 6432,
+        "timeoutMs": 31000,
+        "state": "ended",
+        "position": "Step 4 of 4"
+      }
+    },
+    {
+      "name": "teardown-agent-fleet-layers-light",
+      "pass": true,
+      "expected": {
+        "layers": 4,
+        "parts": 14
+      },
+      "actual": {
+        "layers": 4,
+        "parts": 14,
+        "partsByLayer": [
+          3,
+          3,
+          5,
+          3
+        ]
+      }
+    },
+    {
+      "name": "teardown-agent-fleet-flows-light",
+      "pass": true,
+      "expected": 3,
+      "actual": {
+        "options": 3,
+        "headers": 0,
+        "count": 3
+      }
+    },
+    {
+      "name": "teardown-agent-fleet-panel-light",
+      "pass": true,
+      "expected": true,
+      "actual": {
+        "attached": true,
+        "visible": true
+      }
+    },
+    {
+      "name": "teardown-agent-fleet-tour-order-in-light",
+      "pass": true,
+      "expected": {
+        "state": "ended",
+        "position": "Step 5 of 5"
+      },
+      "actual": {
+        "ended": true,
+        "elapsedMs": 8040,
+        "timeoutMs": 35000,
+        "state": "ended",
+        "position": "Step 5 of 5"
+      }
+    },
+    {
+      "name": "teardown-agent-fleet-tour-slice-out-light",
+      "pass": true,
+      "expected": {
+        "state": "ended",
+        "position": "Step 5 of 5"
+      },
+      "actual": {
+        "ended": true,
+        "elapsedMs": 8021,
+        "timeoutMs": 35000,
+        "state": "ended",
+        "position": "Step 5 of 5"
+      }
+    },
+    {
+      "name": "teardown-agent-fleet-tour-nightly-light",
+      "pass": true,
+      "expected": {
+        "state": "ended",
+        "position": "Step 3 of 3"
+      },
+      "actual": {
+        "ended": true,
+        "elapsedMs": 4825,
+        "timeoutMs": 27000,
+        "state": "ended",
+        "position": "Step 3 of 3"
+      }
+    },
+    {
+      "name": "teardown-websocket-inspector-layers-dark",
+      "pass": true,
+      "expected": {
+        "layers": 5,
+        "parts": 16
+      },
+      "actual": {
+        "layers": 5,
+        "parts": 16,
+        "partsByLayer": [
+          4,
+          4,
+          3,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "teardown-websocket-inspector-flows-dark",
+      "pass": true,
+      "expected": 2,
+      "actual": {
+        "options": 2,
+        "headers": 0,
+        "count": 2
+      }
+    },
+    {
+      "name": "teardown-websocket-inspector-panel-dark",
+      "pass": true,
+      "expected": true,
+      "actual": {
+        "attached": true,
+        "visible": true
+      }
+    },
+    {
+      "name": "teardown-websocket-inspector-tour-capture-path-dark",
+      "pass": true,
+      "expected": {
+        "state": "ended",
+        "position": "Step 7 of 7"
+      },
+      "actual": {
+        "ended": true,
+        "elapsedMs": 11248,
+        "timeoutMs": 43000,
+        "state": "ended",
+        "position": "Step 7 of 7"
+      }
+    },
+    {
+      "name": "teardown-websocket-inspector-tour-inspect-path-dark",
+      "pass": true,
+      "expected": {
+        "state": "ended",
+        "position": "Step 7 of 7"
+      },
+      "actual": {
+        "ended": true,
+        "elapsedMs": 11251,
+        "timeoutMs": 43000,
+        "state": "ended",
+        "position": "Step 7 of 7"
+      }
+    },
+    {
+      "name": "teardown-jev-toolkit-layers-dark",
+      "pass": true,
+      "expected": {
+        "layers": 5,
+        "parts": 20
+      },
+      "actual": {
+        "layers": 5,
+        "parts": 20,
+        "partsByLayer": [
+          4,
+          4,
+          4,
+          5,
+          3
+        ]
+      }
+    },
+    {
+      "name": "teardown-jev-toolkit-flows-dark",
+      "pass": true,
+      "expected": 2,
+      "actual": {
+        "options": 2,
+        "headers": 0,
+        "count": 2
+      }
+    },
+    {
+      "name": "teardown-jev-toolkit-panel-dark",
+      "pass": true,
+      "expected": true,
+      "actual": {
+        "attached": true,
+        "visible": true
+      }
+    },
+    {
+      "name": "teardown-jev-toolkit-tour-arm-run-dark",
+      "pass": true,
+      "expected": {
+        "state": "ended",
+        "position": "Step 8 of 8"
+      },
+      "actual": {
+        "ended": true,
+        "elapsedMs": 12864,
+        "timeoutMs": 47000,
+        "state": "ended",
+        "position": "Step 8 of 8"
+      }
+    },
+    {
+      "name": "teardown-jev-toolkit-tour-judge-path-dark",
+      "pass": true,
+      "expected": {
+        "state": "ended",
+        "position": "Step 4 of 4"
+      },
+      "actual": {
+        "ended": true,
+        "elapsedMs": 6428,
+        "timeoutMs": 31000,
+        "state": "ended",
+        "position": "Step 4 of 4"
+      }
+    },
+    {
+      "name": "teardown-agent-fleet-layers-dark",
+      "pass": true,
+      "expected": {
+        "layers": 4,
+        "parts": 14
+      },
+      "actual": {
+        "layers": 4,
+        "parts": 14,
+        "partsByLayer": [
+          3,
+          3,
+          5,
+          3
+        ]
+      }
+    },
+    {
+      "name": "teardown-agent-fleet-flows-dark",
+      "pass": true,
+      "expected": 3,
+      "actual": {
+        "options": 3,
+        "headers": 0,
+        "count": 3
+      }
+    },
+    {
+      "name": "teardown-agent-fleet-panel-dark",
+      "pass": true,
+      "expected": true,
+      "actual": {
+        "attached": true,
+        "visible": true
+      }
+    },
+    {
+      "name": "teardown-agent-fleet-tour-order-in-dark",
+      "pass": true,
+      "expected": {
+        "state": "ended",
+        "position": "Step 5 of 5"
+      },
+      "actual": {
+        "ended": true,
+        "elapsedMs": 8035,
+        "timeoutMs": 35000,
+        "state": "ended",
+        "position": "Step 5 of 5"
+      }
+    },
+    {
+      "name": "teardown-agent-fleet-tour-slice-out-dark",
+      "pass": true,
+      "expected": {
+        "state": "ended",
+        "position": "Step 5 of 5"
+      },
+      "actual": {
+        "ended": true,
+        "elapsedMs": 8026,
+        "timeoutMs": 35000,
+        "state": "ended",
+        "position": "Step 5 of 5"
+      }
+    },
+    {
+      "name": "teardown-agent-fleet-tour-nightly-dark",
+      "pass": true,
+      "expected": {
+        "state": "ended",
+        "position": "Step 3 of 3"
+      },
+      "actual": {
+        "ended": true,
+        "elapsedMs": 4821,
+        "timeoutMs": 27000,
+        "state": "ended",
+        "position": "Step 3 of 3"
+      }
+    },
+    {
+      "name": "teardown-websocket-inspector-compact-column-light",
+      "pass": true,
+      "expected": {
+        "column": "shown",
+        "rows": 16,
+        "noOverflow": true
+      },
+      "actual": {
+        "column": "shown",
+        "rows": 16,
+        "scrollWidth": 412,
+        "clientWidth": 412
+      }
+    },
+    {
+      "name": "teardown-websocket-inspector-mobile-panel",
+      "pass": true,
+      "expected": true,
+      "actual": {
+        "attached": true,
+        "visible": true
+      }
+    },
+    {
+      "name": "teardown-websocket-inspector-mobile-tour",
+      "pass": true,
+      "expected": {
+        "flowId": "capture-path",
+        "state": "ended",
+        "position": "Step 7 of 7"
+      },
+      "actual": {
+        "ended": true,
+        "elapsedMs": 11257,
+        "timeoutMs": 43000,
+        "state": "ended",
+        "position": "Step 7 of 7"
+      }
+    },
+    {
+      "name": "teardown-jev-toolkit-compact-column-light",
+      "pass": true,
+      "expected": {
+        "column": "shown",
+        "rows": 20,
+        "noOverflow": true
+      },
+      "actual": {
+        "column": "shown",
+        "rows": 20,
+        "scrollWidth": 412,
+        "clientWidth": 412
+      }
+    },
+    {
+      "name": "teardown-jev-toolkit-mobile-panel",
+      "pass": true,
+      "expected": true,
+      "actual": {
+        "attached": true,
+        "visible": true
+      }
+    },
+    {
+      "name": "teardown-jev-toolkit-mobile-tour",
+      "pass": true,
+      "expected": {
+        "flowId": "arm-run",
+        "state": "ended",
+        "position": "Step 8 of 8"
+      },
+      "actual": {
+        "ended": true,
+        "elapsedMs": 12865,
+        "timeoutMs": 47000,
+        "state": "ended",
+        "position": "Step 8 of 8"
+      }
+    },
+    {
+      "name": "teardown-agent-fleet-compact-column-light",
+      "pass": true,
+      "expected": {
+        "column": "shown",
+        "rows": 14,
+        "noOverflow": true
+      },
+      "actual": {
+        "column": "shown",
+        "rows": 14,
+        "scrollWidth": 412,
+        "clientWidth": 412
+      }
+    },
+    {
+      "name": "teardown-agent-fleet-mobile-panel",
+      "pass": true,
+      "expected": true,
+      "actual": {
+        "attached": true,
+        "visible": true
+      }
+    },
+    {
+      "name": "teardown-agent-fleet-mobile-tour",
+      "pass": true,
+      "expected": {
+        "flowId": "order-in",
+        "state": "ended",
+        "position": "Step 5 of 5"
+      },
+      "actual": {
+        "ended": true,
+        "elapsedMs": 8046,
+        "timeoutMs": 35000,
+        "state": "ended",
+        "position": "Step 5 of 5"
+      }
+    },
+    {
+      "name": "teardown-websocket-inspector-compact-column-dark",
+      "pass": true,
+      "expected": {
+        "column": "shown",
+        "rows": 16,
+        "noOverflow": true
+      },
+      "actual": {
+        "column": "shown",
+        "rows": 16,
+        "scrollWidth": 412,
+        "clientWidth": 412
+      }
+    },
+    {
+      "name": "teardown-jev-toolkit-compact-column-dark",
+      "pass": true,
+      "expected": {
+        "column": "shown",
+        "rows": 20,
+        "noOverflow": true
+      },
+      "actual": {
+        "column": "shown",
+        "rows": 20,
+        "scrollWidth": 412,
+        "clientWidth": 412
+      }
+    },
+    {
+      "name": "teardown-agent-fleet-compact-column-dark",
+      "pass": true,
+      "expected": {
+        "column": "shown",
+        "rows": 14,
+        "noOverflow": true
+      },
+      "actual": {
+        "column": "shown",
+        "rows": 14,
+        "scrollWidth": 412,
+        "clientWidth": 412
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+group: teardown
+result: PASS
+PASS teardown-websocket-inspector-outline-counts: expected {"layers":5,"components":16} actual {"present":true,"layers":5,"components":16,"flows":0}
+PASS teardown-jev-toolkit-outline-counts: expected {"layers":5,"components":20} actual {"present":true,"layers":5,"components":20,"flows":0}
+PASS teardown-agent-fleet-outline-counts: expected {"layers":4,"components":14} actual {"present":true,"layers":4,"components":14,"flows":0}
+PASS teardown-websocket-inspector-layers-light: expected {"layers":5,"parts":16} actual {"layers":5,"parts":16,"partsByLayer":[4,4,3,2,3]}
+PASS teardown-websocket-inspector-flows-light: expected 2 actual {"options":2,"headers":0,"count":2}
+PASS teardown-websocket-inspector-panel-light: expected true actual {"attached":true,"visible":true}
+PASS teardown-websocket-inspector-tour-capture-path-light: expected {"state":"ended","position":"Step 7 of 7"} actual {"ended":true,"elapsedMs":11268,"timeoutMs":43000,"state":"ended","position":"Step 7 of 7"}
+PASS teardown-websocket-inspector-tour-inspect-path-light: expected {"state":"ended","position":"Step 7 of 7"} actual {"ended":true,"elapsedMs":11248,"timeoutMs":43000,"state":"ended","position":"Step 7 of 7"}
+PASS teardown-jev-toolkit-layers-light: expected {"layers":5,"parts":20} actual {"layers":5,"parts":20,"partsByLayer":[4,4,4,5,3]}
+PASS teardown-jev-toolkit-flows-light: expected 2 actual {"options":2,"headers":0,"count":2}
+PASS teardown-jev-toolkit-panel-light: expected true actual {"attached":true,"visible":true}
+PASS teardown-jev-toolkit-tour-arm-run-light: expected {"state":"ended","position":"Step 8 of 8"} actual {"ended":true,"elapsedMs":12834,"timeoutMs":47000,"state":"ended","position":"Step 8 of 8"}
+PASS teardown-jev-toolkit-tour-judge-path-light: expected {"state":"ended","position":"Step 4 of 4"} actual {"ended":true,"elapsedMs":6432,"timeoutMs":31000,"state":"ended","position":"Step 4 of 4"}
+PASS teardown-agent-fleet-layers-light: expected {"layers":4,"parts":14} actual {"layers":4,"parts":14,"partsByLayer":[3,3,5,3]}
+PASS teardown-agent-fleet-flows-light: expected 3 actual {"options":3,"headers":0,"count":3}
+PASS teardown-agent-fleet-panel-light: expected true actual {"attached":true,"visible":true}
+PASS teardown-agent-fleet-tour-order-in-light: expected {"state":"ended","position":"Step 5 of 5"} actual {"ended":true,"elapsedMs":8040,"timeoutMs":35000,"state":"ended","position":"Step 5 of 5"}
+PASS teardown-agent-fleet-tour-slice-out-light: expected {"state":"ended","position":"Step 5 of 5"} actual {"ended":true,"elapsedMs":8021,"timeoutMs":35000,"state":"ended","position":"Step 5 of 5"}
+PASS teardown-agent-fleet-tour-nightly-light: expected {"state":"ended","position":"Step 3 of 3"} actual {"ended":true,"elapsedMs":4825,"timeoutMs":27000,"state":"ended","position":"Step 3 of 3"}
+PASS teardown-websocket-inspector-layers-dark: expected {"layers":5,"parts":16} actual {"layers":5,"parts":16,"partsByLayer":[4,4,3,2,3]}
+PASS teardown-websocket-inspector-flows-dark: expected 2 actual {"options":2,"headers":0,"count":2}
+PASS teardown-websocket-inspector-panel-dark: expected true actual {"attached":true,"visible":true}
+PASS teardown-websocket-inspector-tour-capture-path-dark: expected {"state":"ended","position":"Step 7 of 7"} actual {"ended":true,"elapsedMs":11248,"timeoutMs":43000,"state":"ended","position":"Step 7 of 7"}
+PASS teardown-websocket-inspector-tour-inspect-path-dark: expected {"state":"ended","position":"Step 7 of 7"} actual {"ended":true,"elapsedMs":11251,"timeoutMs":43000,"state":"ended","position":"Step 7 of 7"}
+PASS teardown-jev-toolkit-layers-dark: expected {"layers":5,"parts":20} actual {"layers":5,"parts":20,"partsByLayer":[4,4,4,5,3]}
+PASS teardown-jev-toolkit-flows-dark: expected 2 actual {"options":2,"headers":0,"count":2}
+PASS teardown-jev-toolkit-panel-dark: expected true actual {"attached":true,"visible":true}
+PASS teardown-jev-toolkit-tour-arm-run-dark: expected {"state":"ended","position":"Step 8 of 8"} actual {"ended":true,"elapsedMs":12864,"timeoutMs":47000,"state":"ended","position":"Step 8 of 8"}
+PASS teardown-jev-toolkit-tour-judge-path-dark: expected {"state":"ended","position":"Step 4 of 4"} actual {"ended":true,"elapsedMs":6428,"timeoutMs":31000,"state":"ended","position":"Step 4 of 4"}
+PASS teardown-agent-fleet-layers-dark: expected {"layers":4,"parts":14} actual {"layers":4,"parts":14,"partsByLayer":[3,3,5,3]}
+PASS teardown-agent-fleet-flows-dark: expected 3 actual {"options":3,"headers":0,"count":3}
+PASS teardown-agent-fleet-panel-dark: expected true actual {"attached":true,"visible":true}
+PASS teardown-agent-fleet-tour-order-in-dark: expected {"state":"ended","position":"Step 5 of 5"} actual {"ended":true,"elapsedMs":8035,"timeoutMs":35000,"state":"ended","position":"Step 5 of 5"}
+PASS teardown-agent-fleet-tour-slice-out-dark: expected {"state":"ended","position":"Step 5 of 5"} actual {"ended":true,"elapsedMs":8026,"timeoutMs":35000,"state":"ended","position":"Step 5 of 5"}
+PASS teardown-agent-fleet-tour-nightly-dark: expected {"state":"ended","position":"Step 3 of 3"} actual {"ended":true,"elapsedMs":4821,"timeoutMs":27000,"state":"ended","position":"Step 3 of 3"}
+PASS teardown-websocket-inspector-compact-column-light: expected {"column":"shown","rows":16,"noOverflow":true} actual {"column":"shown","rows":16,"scrollWidth":412,"clientWidth":412}
+PASS teardown-websocket-inspector-mobile-panel: expected true actual {"attached":true,"visible":true}
+PASS teardown-websocket-inspector-mobile-tour: expected {"flowId":"capture-path","state":"ended","position":"Step 7 of 7"} actual {"ended":true,"elapsedMs":11257,"timeoutMs":43000,"state":"ended","position":"Step 7 of 7"}
+PASS teardown-jev-toolkit-compact-column-light: expected {"column":"shown","rows":20,"noOverflow":true} actual {"column":"shown","rows":20,"scrollWidth":412,"clientWidth":412}
+PASS teardown-jev-toolkit-mobile-panel: expected true actual {"attached":true,"visible":true}
+PASS teardown-jev-toolkit-mobile-tour: expected {"flowId":"arm-run","state":"ended","position":"Step 8 of 8"} actual {"ended":true,"elapsedMs":12865,"timeoutMs":47000,"state":"ended","position":"Step 8 of 8"}
+PASS teardown-agent-fleet-compact-column-light: expected {"column":"shown","rows":14,"noOverflow":true} actual {"column":"shown","rows":14,"scrollWidth":412,"clientWidth":412}
+PASS teardown-agent-fleet-mobile-panel: expected true actual {"attached":true,"visible":true}
+PASS teardown-agent-fleet-mobile-tour: expected {"flowId":"order-in","state":"ended","position":"Step 5 of 5"} actual {"ended":true,"elapsedMs":8046,"timeoutMs":35000,"state":"ended","position":"Step 5 of 5"}
+PASS teardown-websocket-inspector-compact-column-dark: expected {"column":"shown","rows":16,"noOverflow":true} actual {"column":"shown","rows":16,"scrollWidth":412,"clientWidth":412}
+PASS teardown-jev-toolkit-compact-column-dark: expected {"column":"shown","rows":20,"noOverflow":true} actual {"column":"shown","rows":20,"scrollWidth":412,"clientWidth":412}
+PASS teardown-agent-fleet-compact-column-dark: expected {"column":"shown","rows":14,"noOverflow":true} actual {"column":"shown","rows":14,"scrollWidth":412,"clientWidth":412}
+summary: PASS (47 checks)

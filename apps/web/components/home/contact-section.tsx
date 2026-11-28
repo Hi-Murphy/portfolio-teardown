@@ -1,3 +1,4 @@
+import { ExternalLink } from '../external-link';
 import { GitHubIcon, LinkedInIcon, MailIcon } from '../icons';
 import { SITE } from '../../content/site';
 import { SectionFrame } from './section-frame';
@@ -19,19 +20,19 @@ export function ContactSection() {
       </h2>
       <ul className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-x-8">
         <li>
-          <a href={`mailto:${SITE.identity.email}`} className={CONTACT_LINK_CLASS}>
+          <ExternalLink href={`mailto:${SITE.identity.email}`} className={CONTACT_LINK_CLASS}>
             <MailIcon />
             <span className="text-muted">{SITE.footer.contactLabel}</span>
             <span>{SITE.identity.email}</span>
-          </a>
+          </ExternalLink>
         </li>
         {SITE.identity.links.map((link) =>
           link.url === null ? null : (
             <li key={link.label}>
-              <a href={link.url} className={CONTACT_LINK_CLASS}>
+              <ExternalLink href={link.url} className={CONTACT_LINK_CLASS}>
                 <LinkIcon label={link.label} />
                 <span>{link.label}</span>
-              </a>
+              </ExternalLink>
             </li>
           ),
         )}

@@ -1,0 +1,124 @@
+{
+  "kind": "lighthouse-summary",
+  "version": 1,
+  "url": "http://127.0.0.1:4303/",
+  "finalUrl": "http://127.0.0.1:4303/",
+  "tools": {
+    "lighthouse": "13.6.0",
+    "chromium": "156.0.0.0"
+  },
+  "formFactor": "mobile",
+  "throttling": "simulate",
+  "runs": [
+    {
+      "performance": 1,
+      "accessibility": 1,
+      "lcpMs": 909.921,
+      "cls": 0,
+      "tbtMs": 2.5,
+      "fcpMs": 909.921,
+      "siMs": 1019.8615002691281,
+      "totalByteWeight": 468037,
+      "benchmarkIndex": 4365,
+      "longTasks": [
+        {
+          "url": "Unattributable",
+          "startMs": 754.9605,
+          "durMs": 62
+        },
+        {
+          "url": "http://127.0.0.1:4303/_next/static/chunks/29p5wlfz_1l3v.js",
+          "startMs": 2109.921,
+          "durMs": 53
+        },
+        {
+          "url": "http://127.0.0.1:4303/_next/static/chunks/1mzpr2e_yf4k_.js",
+          "startMs": 3924.8025000000002,
+          "durMs": 52
+        }
+      ]
+    },
+    {
+      "performance": 1,
+      "accessibility": 1,
+      "lcpMs": 906.2641000000001,
+      "cls": 0,
+      "tbtMs": 2,
+      "fcpMs": 906.2641000000001,
+      "siMs": 974.812465604177,
+      "totalByteWeight": 468037,
+      "benchmarkIndex": 4328,
+      "longTasks": [
+        {
+          "url": "http://127.0.0.1:4303/_next/static/chunks/29p5wlfz_1l3v.js",
+          "startMs": 2106.2641,
+          "durMs": 53
+        },
+        {
+          "url": "http://127.0.0.1:4303/_next/static/chunks/1mzpr2e_yf4k_.js",
+          "startMs": 3915.660250000001,
+          "durMs": 51
+        }
+      ]
+    },
+    {
+      "performance": 1,
+      "accessibility": 1,
+      "lcpMs": 909.5535,
+      "cls": 0,
+      "tbtMs": 2,
+      "fcpMs": 909.5535,
+      "siMs": 974.6572627880724,
+      "totalByteWeight": 468077,
+      "benchmarkIndex": 4362,
+      "longTasks": [
+        {
+          "url": "http://127.0.0.1:4303/_next/static/chunks/29p5wlfz_1l3v.js",
+          "startMs": 2109.5535,
+          "durMs": 53
+        },
+        {
+          "url": "http://127.0.0.1:4303/_next/static/chunks/1mzpr2e_yf4k_.js",
+          "startMs": 3923.88375,
+          "durMs": 51
+        }
+      ]
+    }
+  ],
+  "medianRun": 2,
+  "assertions": [
+    {
+      "id": "performance",
+      "threshold": ">= 0.95",
+      "actual": 1,
+      "scope": "median",
+      "pass": true
+    },
+    {
+      "id": "lcp",
+      "threshold": "< 2500",
+      "actual": 909.5535,
+      "scope": "median",
+      "pass": true
+    },
+    {
+      "id": "cls",
+      "threshold": "=== 0",
+      "actual": [
+        0,
+        0,
+        0
+      ],
+      "scope": "every-run",
+      "pass": true
+    },
+    {
+      "id": "accessibility",
+      "threshold": ">= 0.95",
+      "actual": 1,
+      "scope": "median",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

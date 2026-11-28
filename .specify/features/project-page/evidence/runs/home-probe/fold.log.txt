@@ -1,0 +1,15 @@
+group: fold
+result: PASS
+PASS light:fold-identity-name: expected true actual {"key":"fold:name","text":"Timur Haryo Mahissanular","tag":"p","rect":{"x":20,"y":65,"width":226.34375,"height":24},"rendered":true,"fullyInsideViewport":true}
+PASS light:fold-role-eyebrow: expected true actual {"key":"fold:eyebrow","text":"SOFTWARE ENGINEER · ANDROID","tag":"p","rect":{"x":20,"y":101,"width":285.390625,"height":16},"rendered":true,"fullyInsideViewport":true}
+PASS light:fold-headline: expected true actual {"key":"fold:headline","text":"Every project, taken apart.","tag":"h1","rect":{"x":20,"y":129,"width":350,"height":76.78125},"rendered":true,"fullyInsideViewport":true}
+PASS light:fold-primary-cta: expected true actual {"key":"fold:primary-cta","text":"See how it works","tag":"a","rect":{"x":20,"y":333.78125,"width":151.515625,"height":44},"rendered":true,"fullyInsideViewport":true}
+PASS light:fold-project-signal: expected true actual {"key":"fold:project-signal","text":"JEV Benchmark — Measuring what an AI reads before it codes.","tag":"p","rect":{"x":20,"y":721.78125,"width":294,"height":44},"rendered":true,"fullyInsideViewport":true}
+PASS light:fold-no-horizontal-scroll: expected true actual {"scrollWidth":390,"clientWidth":390,"scrollHeight":2828,"clientHeight":844}
+PASS dark:fold-identity-name: expected true actual {"key":"fold:name","text":"Timur Haryo Mahissanular","tag":"p","rect":{"x":20,"y":65,"width":226.34375,"height":24},"rendered":true,"fullyInsideViewport":true}
+PASS dark:fold-role-eyebrow: expected true actual {"key":"fold:eyebrow","text":"SOFTWARE ENGINEER · ANDROID","tag":"p","rect":{"x":20,"y":101,"width":285.390625,"height":16},"rendered":true,"fullyInsideViewport":true}
+PASS dark:fold-headline: expected true actual {"key":"fold:headline","text":"Every project, taken apart.","tag":"h1","rect":{"x":20,"y":129,"width":350,"height":76.78125},"rendered":true,"fullyInsideViewport":true}
+PASS dark:fold-primary-cta: expected true actual {"key":"fold:primary-cta","text":"See how it works","tag":"a","rect":{"x":20,"y":333.78125,"width":151.515625,"height":44},"rendered":true,"fullyInsideViewport":true}
+PASS dark:fold-project-signal: expected true actual {"key":"fold:project-signal","text":"JEV Benchmark — Measuring what an AI reads before it codes.","tag":"p","rect":{"x":20,"y":721.78125,"width":294,"height":44},"rendered":true,"fullyInsideViewport":true}
+PASS dark:fold-no-horizontal-scroll: expected true actual {"scrollWidth":390,"clientWidth":390,"scrollHeight":2828,"clientHeight":844}
+summary: PASS (12 checks)

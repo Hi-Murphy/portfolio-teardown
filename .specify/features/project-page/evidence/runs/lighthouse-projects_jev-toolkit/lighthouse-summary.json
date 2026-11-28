@@ -1,0 +1,109 @@
+{
+  "kind": "lighthouse-summary",
+  "version": 1,
+  "url": "http://127.0.0.1:4303/projects/jev-toolkit",
+  "finalUrl": "http://127.0.0.1:4303/projects/jev-toolkit",
+  "tools": {
+    "lighthouse": "13.6.0",
+    "chromium": "156.0.0.0"
+  },
+  "formFactor": "mobile",
+  "throttling": "simulate",
+  "runs": [
+    {
+      "performance": 1,
+      "accessibility": 1,
+      "lcpMs": 905.7900999999999,
+      "cls": 0,
+      "tbtMs": 0.5,
+      "fcpMs": 905.7900999999999,
+      "siMs": 905.7900999999999,
+      "totalByteWeight": 214490,
+      "benchmarkIndex": 4329,
+      "longTasks": [
+        {
+          "url": "http://127.0.0.1:4303/_next/static/chunks/29p5wlfz_1l3v.js",
+          "startMs": 2105.7900999999997,
+          "durMs": 51
+        }
+      ]
+    },
+    {
+      "performance": 0.99,
+      "accessibility": 1,
+      "lcpMs": 2155.6075,
+      "cls": 0,
+      "tbtMs": 1,
+      "fcpMs": 904.6075000000001,
+      "siMs": 904.6075000000001,
+      "totalByteWeight": 214450,
+      "benchmarkIndex": 4320,
+      "longTasks": [
+        {
+          "url": "Unattributable",
+          "startMs": 752.30375,
+          "durMs": 74
+        },
+        {
+          "url": "http://127.0.0.1:4303/_next/static/chunks/29p5wlfz_1l3v.js",
+          "startMs": 2104.6075,
+          "durMs": 51
+        }
+      ]
+    },
+    {
+      "performance": 0.99,
+      "accessibility": 1,
+      "lcpMs": 2154.9401000000003,
+      "cls": 0,
+      "tbtMs": 0,
+      "fcpMs": 904.9401,
+      "siMs": 904.9401,
+      "totalByteWeight": 214490,
+      "benchmarkIndex": 4309.5,
+      "longTasks": [
+        {
+          "url": "http://127.0.0.1:4303/_next/static/chunks/29p5wlfz_1l3v.js",
+          "startMs": 2104.9401,
+          "durMs": 50
+        }
+      ]
+    }
+  ],
+  "medianRun": 1,
+  "assertions": [
+    {
+      "id": "performance",
+      "threshold": ">= 0.95",
+      "actual": 0.99,
+      "scope": "median",
+      "pass": true
+    },
+    {
+      "id": "lcp",
+      "threshold": "< 2500",
+      "actual": 2155.6075,
+      "scope": "median",
+      "pass": true
+    },
+    {
+      "id": "cls",
+      "threshold": "=== 0",
+      "actual": [
+        0,
+        0,
+        0
+      ],
+      "scope": "every-run",
+      "pass": true
+    },
+    {
+      "id": "accessibility",
+      "threshold": ">= 0.95",
+      "actual": 1,
+      "scope": "median",
+      "pass": true
+    }
+  ],
+  "pass": true
+}
