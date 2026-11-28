@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, test } from 'vitest';
@@ -14,6 +17,9 @@ import {
 } from '../components/workbench/tour-model';
 import { WorkbenchDrawer } from '../components/workbench/workbench-drawer';
 import { WorkbenchRail, type WorkbenchRailProps } from '../components/workbench/workbench-rail';
+import { collectSourceFiles } from './source-scan';
+
+const WORKBENCH_ROOT = fileURLToPath(new URL('../components/workbench/', import.meta.url));
 
 const PROJECT = {
   layers: [
@@ -23,7 +29,12 @@ const PROJECT = {
       description: 'The visible surface.',
       components: [
         { id: 'a', name: 'Alpha', summary: 'First component.' },
-        { id: 'b', name: 'Beta', summary: 'Second component.' },
+        {
+          id: 'b',
+          name: 'Beta',
+          summary: 'Second component.',
+          links: [{ label: 'Source', url: 'https://example.com/beta' }],
+        },
       ],
     },
     {
@@ -56,8 +67,13 @@ describe('tour model', () => {
         partCount: 2,
         description: 'The visible surface.',
         parts: [
-          { id: 'a', name: 'Alpha', summary: 'First component.' },
-          { id: 'b', name: 'Beta', summary: 'Second component.' },
+          { id: 'a', name: 'Alpha', summary: 'First component.', links: [] },
+          {
+            id: 'b',
+            name: 'Beta',
+            summary: 'Second component.',
+            links: [{ label: 'Source', url: 'https://example.com/beta' }],
+          },
         ],
       },
       {
@@ -65,7 +81,7 @@ describe('tour model', () => {
         name: 'Core',
         partCount: 1,
         description: 'The supporting parts.',
-        parts: [{ id: 'c', name: 'Gamma', summary: 'Third component.' }],
+        parts: [{ id: 'c', name: 'Gamma', summary: 'Third component.', links: [] }],
       },
     ]);
   });
@@ -237,6 +253,46 @@ describe('tour model', () => {
     expect(closed).toContain('data-site-control="drawer-close"');
     expect(closed).toContain('data-site-layer-chip="ui"');
     expect(closed).toContain('Pick a layer to isolate it.');
+  });
+
+  test('without an isolated layer the rail reads the drawer context: layer › part', () => {
+    const layers = buildLayerModels(PROJECT);
+    const base = { mode: 'layers', layers, flow: undefined, status: 'idle', step: 0 } as const;
+
+    expect(
+      railPosition({ ...base, focusedLayerId: null, context: { layerId: 'ui', partId: 'b' } }),
+    ).toEqual({ count: '1/2', label: 'UI › Beta' });
+    expect(
+      railPosition({ ...base, focusedLayerId: null, context: { layerId: 'core', partId: null } }),
+    ).toEqual({ count: '2/2', label: 'Core' });
+    expect(
+      railPosition({ ...base, focusedLayerId: 'core', context: { layerId: 'ui', partId: 'b' } }),
+    ).toEqual({ count: '2/2', label: 'Core' });
+  });
+
+  test('the drawer marks the clicked part and offers its links in a new tab', () => {
+    const html = renderToStaticMarkup(
+      createElement(LayersPanel, {
+        layers: buildLayerModels(PROJECT),
+        focusedLayerId: null,
+        shownLayerId: 'ui',
+        activePartId: 'b',
+      }),
+    );
+    const part = html.slice(html.indexOf('data-site-layer-part="b"'));
+
+    expect(html).toContain('The visible surface.');
+    expect(part.slice(0, part.indexOf('>'))).toContain('aria-current="true"');
+    expect(part).toContain('href="https://example.com/beta" target="_blank"');
+    expect(html.slice(0, html.indexOf('data-site-layer-part="b"'))).not.toContain('example.com');
+  });
+
+  test('the rail position follows viewer state, never a polling timer', () => {
+    const offenders = collectSourceFiles(WORKBENCH_ROOT).filter((file) =>
+      /\bset(Interval|Timeout)\s*\(/.test(readFileSync(file, 'utf8')),
+    );
+
+    expect(offenders).toEqual([]);
   });
 
   test('Flows disables the Implode control and explains how to re-enable it', () => {

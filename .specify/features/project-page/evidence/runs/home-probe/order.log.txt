@@ -1,0 +1,21 @@
+group: order
+result: PASS
+PASS 390:order-approved-list: expected ["nav","hero","about","projects","contact","footer"] actual ["nav","hero","about","projects","contact","footer"]
+PASS 390:order-dom-sequence: expected ["nav","hero","about","projects","contact","footer"] actual ["nav","hero","about","projects","contact","footer"]
+PASS 390:order-sections-non-empty: expected [] actual []
+PASS 390:order-section-headings: expected [] actual []
+PASS 390:order-section-tops: expected true actual [0,45,844,1475.5,2232,2511]
+PASS 390:order-no-css-reordering: expected [] actual []
+PASS 768:order-approved-list: expected ["nav","hero","about","projects","contact","footer"] actual ["nav","hero","about","projects","contact","footer"]
+PASS 768:order-dom-sequence: expected ["nav","hero","about","projects","contact","footer"] actual ["nav","hero","about","projects","contact","footer"]
+PASS 768:order-sections-non-empty: expected [] actual []
+PASS 768:order-section-headings: expected [] actual []
+PASS 768:order-section-tops: expected true actual [0,45,1024,1512,2100,2307]
+PASS 768:order-no-css-reordering: expected [] actual []
+PASS 1440:order-approved-list: expected ["nav","hero","about","projects","contact","footer"] actual ["nav","hero","about","projects","contact","footer"]
+PASS 1440:order-dom-sequence: expected ["nav","hero","about","projects","contact","footer"] actual ["nav","hero","about","projects","contact","footer"]
+PASS 1440:order-sections-non-empty: expected [] actual []
+PASS 1440:order-section-headings: expected [] actual []
+PASS 1440:order-section-tops: expected true actual [0,45,900,1368.5,1828.5,2035.5]
+PASS 1440:order-no-css-reordering: expected [] actual []
+summary: PASS (18 checks)

@@ -15,6 +15,7 @@ export interface TourModelProject {
       readonly id: string;
       readonly name?: string;
       readonly summary?: string;
+      readonly links?: readonly { readonly label: string; readonly url: string }[];
     }[];
   }[];
 }
@@ -28,6 +29,7 @@ export interface LayerModel {
     readonly id: string;
     readonly name: string;
     readonly summary: string;
+    readonly links: readonly { readonly label: string; readonly url: string }[];
   }[];
 }
 
@@ -57,6 +59,7 @@ export function buildLayerModels(project: TourModelProject): readonly LayerModel
       id: component.id,
       name: component.name ?? component.id,
       summary: component.summary ?? '',
+      links: component.links ?? [],
     })),
   }));
 }
@@ -114,6 +117,8 @@ export interface RailPositionInput {
   readonly mode: ExploreMode;
   readonly layers: readonly LayerModel[];
   readonly focusedLayerId: string | null;
+  /** The drawer's context when no layer is isolated: a clicked part or a hovered layer label. */
+  readonly context?: DrawerContext;
   readonly flow: TourFlow | undefined;
   readonly status: TourModelStatus;
   readonly step: number;
@@ -124,6 +129,13 @@ export interface RailPosition {
   readonly count: string | null;
   readonly label: string;
 }
+
+export interface DrawerContext {
+  readonly layerId: string | null;
+  readonly partId: string | null;
+}
+
+export const EMPTY_CONTEXT: DrawerContext = { layerId: null, partId: null };
 
 export function layerOfComponent(
   layers: readonly LayerModel[],
@@ -136,17 +148,26 @@ export function railPosition({
   mode,
   layers,
   focusedLayerId,
+  context = EMPTY_CONTEXT,
   flow,
   status,
   step,
 }: RailPositionInput): RailPosition {
   if (mode === 'layers') {
-    const index = layers.findIndex((layer) => layer.id === focusedLayerId);
-    const focused = layers[index];
+    const shownId = focusedLayerId ?? context.layerId;
+    const index = layers.findIndex((layer) => layer.id === shownId);
+    const shown = layers[index];
+    const part =
+      focusedLayerId === null
+        ? shown?.parts.find((candidate) => candidate.id === context.partId)
+        : undefined;
 
-    return focused === undefined
-      ? { count: null, label: `${layers.length} layers` }
-      : { count: `${index + 1}/${layers.length}`, label: focused.name };
+    if (shown === undefined) return { count: null, label: `${layers.length} layers` };
+
+    return {
+      count: `${index + 1}/${layers.length}`,
+      label: part === undefined ? shown.name : `${shown.name} › ${part.name}`,
+    };
   }
 
   const total = flow?.steps.length ?? 0;

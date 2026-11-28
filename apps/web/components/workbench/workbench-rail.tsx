@@ -27,9 +27,10 @@ const ICON_BUTTON = `inline-flex h-11 w-11 shrink-0 items-center justify-center 
 const ICON_SELECTED = 'border-accent bg-accent/10 text-accent';
 const CONTROL_GROUP =
   'inline-flex shrink-0 items-center overflow-hidden rounded border border-line/60 bg-bg';
-const GROUP_BUTTON =
-  'inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-2 border-l border-line/60 text-fg first:border-l-0 hover:bg-surface hover:text-accent disabled:cursor-not-allowed disabled:text-muted disabled:opacity-45 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent';
-const GROUP_SELECTED = 'bg-accent text-bg hover:bg-accent/90 hover:text-bg';
+const GROUP_BUTTON_BASE =
+  'inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-2 border-l border-line/60 first:border-l-0 disabled:cursor-not-allowed disabled:text-muted disabled:opacity-45 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent';
+const GROUP_BUTTON = `${GROUP_BUTTON_BASE} text-fg hover:bg-surface hover:text-accent`;
+const GROUP_SELECTED = `${GROUP_BUTTON_BASE} bg-accent text-bg hover:bg-accent/90`;
 const MODES = [
   { id: 'layers', label: 'Layers' },
   { id: 'flows', label: 'Flows' },
@@ -132,18 +133,19 @@ export function WorkbenchRail({
           onKeyDown={onDrawerKeyDown}
         >
           <DrawerIcon />
-          <span data-site-rail-position="" className="flex min-w-0 items-baseline gap-1.5">
+          <span
+            data-site-rail-position=""
+            className="line-clamp-2 min-w-0 text-[0.6875rem] leading-tight md:line-clamp-1 md:text-xs"
+          >
             {position.count === null ? null : (
               <>
-                <span className="shrink-0 font-mono text-[0.6875rem] text-muted">
-                  {position.count}
-                </span>
+                <span className="font-mono text-muted">{position.count}</span>
                 <span aria-hidden="true" className="opacity-55">
-                  ·
+                  {' · '}
                 </span>
               </>
             )}
-            <span className="min-w-0 truncate font-medium">{position.label}</span>
+            <span className="font-medium">{position.label}</span>
           </span>
           <span className="sr-only">{drawerOpen ? ', hide details' : ', show details'}</span>
         </button>
@@ -159,7 +161,7 @@ export function WorkbenchRail({
                 data-site-control={`mode-${candidate.id}`}
                 aria-pressed={selected}
                 title={candidate.label}
-                className={`${GROUP_BUTTON} lg:px-3 ${selected ? GROUP_SELECTED : ''}`}
+                className={`${selected ? GROUP_SELECTED : GROUP_BUTTON} lg:px-3`}
                 onClick={() => {
                   if (!selected) onModeChange(candidate.id);
                 }}
@@ -179,7 +181,7 @@ export function WorkbenchRail({
             data-site-control="tour-prev"
             aria-label="Previous step"
             title="Previous step"
-            disabled={!touring || step <= 0}
+            disabled={status === 'idle' || step <= 0}
             className={GROUP_BUTTON}
             onClick={onPrevious}
           >
@@ -192,7 +194,7 @@ export function WorkbenchRail({
             title={playbackLabel}
             aria-pressed={playing}
             disabled={!canPlay}
-            className={`${GROUP_BUTTON} ${GROUP_SELECTED}`}
+            className={GROUP_SELECTED}
             onClick={onTogglePlayback}
           >
             {playing ? <PauseIcon /> : <PlayIcon />}
@@ -202,7 +204,7 @@ export function WorkbenchRail({
             data-site-control="tour-next"
             aria-label="Next step"
             title="Next step"
-            disabled={!touring || total === 0 || step >= total - 1}
+            disabled={total === 0 || step >= total - 1}
             className={GROUP_BUTTON}
             onClick={onNext}
           >

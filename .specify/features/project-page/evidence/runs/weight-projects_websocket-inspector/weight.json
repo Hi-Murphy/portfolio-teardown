@@ -1,0 +1,165 @@
+{
+  "kind": "weight",
+  "version": 1,
+  "url": "http://127.0.0.1:4303/projects/websocket-inspector",
+  "budgetBytes": 3000000,
+  "profiles": {
+    "mobile": {
+      "totalBytes": 212541,
+      "requests": 23,
+      "byType": {
+        "document": 17787,
+        "script": 150175,
+        "stylesheet": 7254,
+        "fetch": 36790,
+        "other": 535
+      },
+      "byOrigin": {
+        "first": 212541,
+        "third": 0
+      },
+      "top": [
+        {
+          "url": "http://127.0.0.1:4303/_next/static/chunks/3359ll6dl2j6z.js",
+          "type": "script",
+          "bytes": 72072,
+          "thirdParty": false
+        },
+        {
+          "url": "http://127.0.0.1:4303/_next/static/chunks/29p5wlfz_1l3v.js",
+          "type": "script",
+          "bytes": 45920,
+          "thirdParty": false
+        },
+        {
+          "url": "http://127.0.0.1:4303/projects/websocket-inspector",
+          "type": "document",
+          "bytes": 17787,
+          "thirdParty": false
+        },
+        {
+          "url": "http://127.0.0.1:4303/__next.!KHNpdGUp.__PAGE__.txt?_rsc=qKisLfSG0fR0gM7B",
+          "type": "fetch",
+          "bytes": 12856,
+          "thirdParty": false
+        },
+        {
+          "url": "http://127.0.0.1:4303/_next/static/chunks/1c1n5uh1al8a6.js",
+          "type": "script",
+          "bytes": 9078,
+          "thirdParty": false
+        },
+        {
+          "url": "http://127.0.0.1:4303/_next/static/chunks/2av-cju9dbyjg.css",
+          "type": "stylesheet",
+          "bytes": 7254,
+          "thirdParty": false
+        },
+        {
+          "url": "http://127.0.0.1:4303/projects/jev-toolkit/__next.!KHNpdGUp.projects.$d$slug.__PAGE__.txt?_rsc=lYcwUer97UxXOOLV",
+          "type": "fetch",
+          "bytes": 7186,
+          "thirdParty": false
+        },
+        {
+          "url": "http://127.0.0.1:4303/projects/__next.!KHNpdGUp.projects.__PAGE__.txt?_rsc=Jo_KC6aBLX7gkuGH",
+          "type": "fetch",
+          "bytes": 7074,
+          "thirdParty": false
+        },
+        {
+          "url": "http://127.0.0.1:4303/_next/static/chunks/1kxr7h7s2pwk2.js",
+          "type": "script",
+          "bytes": 6874,
+          "thirdParty": false
+        },
+        {
+          "url": "http://127.0.0.1:4303/__next._index.txt?_rsc=zN5PhndsjWR15-Mj",
+          "type": "fetch",
+          "bytes": 4487,
+          "thirdParty": false
+        }
+      ],
+      "pass": true
+    },
+    "desktop": {
+      "totalBytes": 212501,
+      "requests": 23,
+      "byType": {
+        "document": 17787,
+        "stylesheet": 7254,
+        "script": 150175,
+        "fetch": 36750,
+        "other": 535
+      },
+      "byOrigin": {
+        "first": 212501,
+        "third": 0
+      },
+      "top": [
+        {
+          "url": "http://127.0.0.1:4303/_next/static/chunks/3359ll6dl2j6z.js",
+          "type": "script",
+          "bytes": 72072,
+          "thirdParty": false
+        },
+        {
+          "url": "http://127.0.0.1:4303/_next/static/chunks/29p5wlfz_1l3v.js",
+          "type": "script",
+          "bytes": 45920,
+          "thirdParty": false
+        },
+        {
+          "url": "http://127.0.0.1:4303/projects/websocket-inspector",
+          "type": "document",
+          "bytes": 17787,
+          "thirdParty": false
+        },
+        {
+          "url": "http://127.0.0.1:4303/__next.!KHNpdGUp.__PAGE__.txt?_rsc=qKisLfSG0fR0gM7B",
+          "type": "fetch",
+          "bytes": 12856,
+          "thirdParty": false
+        },
+        {
+          "url": "http://127.0.0.1:4303/_next/static/chunks/1c1n5uh1al8a6.js",
+          "type": "script",
+          "bytes": 9078,
+          "thirdParty": false
+        },
+        {
+          "url": "http://127.0.0.1:4303/_next/static/chunks/2av-cju9dbyjg.css",
+          "type": "stylesheet",
+          "bytes": 7254,
+          "thirdParty": false
+        },
+        {
+          "url": "http://127.0.0.1:4303/projects/jev-toolkit/__next.!KHNpdGUp.projects.$d$slug.__PAGE__.txt?_rsc=lYcwUer97UxXOOLV",
+          "type": "fetch",
+          "bytes": 7186,
+          "thirdParty": false
+        },
+        {
+          "url": "http://127.0.0.1:4303/projects/__next.!KHNpdGUp.projects.__PAGE__.txt?_rsc=Jo_KC6aBLX7gkuGH",
+          "type": "fetch",
+          "bytes": 7074,
+          "thirdParty": false
+        },
+        {
+          "url": "http://127.0.0.1:4303/_next/static/chunks/1kxr7h7s2pwk2.js",
+          "type": "script",
+          "bytes": 6874,
+          "thirdParty": false
+        },
+        {
+          "url": "http://127.0.0.1:4303/_next/static/chunks/3xl5otnp6lnep.js",
+          "type": "script",
+          "bytes": 4483,
+          "thirdParty": false
+        }
+      ],
+      "pass": true
+    }
+  },
+  "pass": true
+}

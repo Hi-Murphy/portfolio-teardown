@@ -106,6 +106,7 @@ async function renderWorkbench(): Promise<void> {
   rail = required(workbench.querySelector<HTMLElement>('[data-site-rail]'));
 
   const targets = {
+    stage: workbench,
     rail,
     drawer: required(workbench.querySelector<HTMLElement>('[data-site-drawer-slot]')),
   };

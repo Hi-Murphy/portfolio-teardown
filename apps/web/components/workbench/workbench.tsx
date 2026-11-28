@@ -46,6 +46,7 @@ export interface WorkbenchProps {
 /**
  * The project stage (S21 B1): title on a scrim, then the viewport, then the one rail. The title takes
  * a band above the canvas below lg and a left column beside it from lg up, so it never covers the model.
+ * On phones the band steps aside (visually only) while the detail sheet is open (S21 B5).
  */
 export function Workbench({ project }: WorkbenchProps) {
   const layers = buildLayerModels(project);
@@ -55,11 +56,11 @@ export function Workbench({ project }: WorkbenchProps) {
     <div data-site-workbench="" className="min-w-0">
       <div
         data-site-stage=""
-        className="relative flex h-[68svh] min-w-0 flex-col overflow-hidden border-y border-line/30 bg-surface md:h-[70svh]"
+        className="group/stage relative flex h-[68svh] min-w-0 flex-col overflow-hidden border-y border-line/30 bg-surface md:h-[70svh]"
       >
         <div
           data-site-stage-title=""
-          className="relative z-20 shrink-0 px-4 pt-3 sm:px-6 lg:absolute lg:left-0 lg:top-0 lg:w-88 lg:p-6"
+          className="relative z-20 shrink-0 px-4 pt-3 max-md:group-data-[site-drawer-open]/stage:sr-only sm:px-6 lg:absolute lg:left-0 lg:top-0 lg:w-88 lg:p-6"
         >
           <div className="w-fit max-w-full rounded bg-surface/90 lg:px-4 lg:py-3">
             <h1 className="text-2xl font-semibold leading-tight tracking-tight text-fg sm:text-3xl lg:text-4xl">

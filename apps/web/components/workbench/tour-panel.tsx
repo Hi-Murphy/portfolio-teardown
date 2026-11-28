@@ -1,7 +1,5 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-
 import { findTourFlow, tourStepAt, type TourFlow, type TourModelStatus } from './tour-model';
 import { RestartIcon } from './workbench-icons';
 
@@ -71,14 +69,25 @@ export function TourPanel({
   const flow = findTourFlow(flows, flowId);
   const current = status === 'idle' ? undefined : tourStepAt(flow, step);
   const total = flow?.steps.length ?? 0;
-  const currentChipRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    currentChipRef.current?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-  }, [current?.id, step]);
 
   return (
     <div data-site-tour-panel="" className="flex h-full min-w-0 flex-col gap-4">
+      <div className="min-h-0 shrink-0 overflow-hidden rounded border border-line/30 bg-bg/60 p-3">
+        <p className="font-mono text-[0.625rem] uppercase tracking-[0.16em] text-muted">Now</p>
+        <p data-site-tour-now="" aria-live="polite" className="mt-0.5 text-xs leading-snug">
+          {current === undefined ? (
+            <span className="text-muted">Start the tour to walk the selected flow.</span>
+          ) : (
+            <>
+              <span className="font-semibold text-fg">{current.name}</span>
+              {current.summary === '' ? null : (
+                <span className="text-muted">{` — ${current.summary}`}</span>
+              )}
+            </>
+          )}
+        </p>
+      </div>
+
       {flows.length === 1 && flows[0] !== undefined ? (
         <div data-site-tour-flow-header="" className={`${FLOW_HEADER} shrink-0`}>
           <FlowText flow={flows[0]} />
@@ -103,22 +112,6 @@ export function TourPanel({
         </div>
       )}
 
-      <div className="min-h-0 shrink-0 overflow-hidden rounded border border-line/30 bg-bg/60 p-3">
-        <p className="font-mono text-[0.625rem] uppercase tracking-[0.16em] text-muted">Now</p>
-        <p data-site-tour-now="" aria-live="polite" className="mt-0.5 text-xs leading-snug">
-          {current === undefined ? (
-            <span className="text-muted">Start the tour to walk the selected flow.</span>
-          ) : (
-            <>
-              <span className="font-semibold text-fg">{current.name}</span>
-              {current.summary === '' ? null : (
-                <span className="text-muted">{` — ${current.summary}`}</span>
-              )}
-            </>
-          )}
-        </p>
-      </div>
-
       <div className="flex shrink-0 items-center justify-between gap-2">
         <p className="font-mono text-[0.625rem] uppercase tracking-[0.16em] text-muted">Steps</p>
         <button
@@ -140,7 +133,6 @@ export function TourPanel({
           return (
             <li key={`${candidate.id}-${candidate.index}`} className="shrink-0">
               <button
-                ref={selected ? currentChipRef : undefined}
                 type="button"
                 data-site-tour-chip={candidate.id}
                 data-site-tour-index={candidate.index}

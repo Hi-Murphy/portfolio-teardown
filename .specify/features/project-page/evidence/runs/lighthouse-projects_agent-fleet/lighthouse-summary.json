@@ -1,0 +1,86 @@
+{
+  "kind": "lighthouse-summary",
+  "version": 1,
+  "url": "http://127.0.0.1:4303/projects/agent-fleet",
+  "finalUrl": "http://127.0.0.1:4303/projects/agent-fleet",
+  "tools": {
+    "lighthouse": "13.6.0",
+    "chromium": "156.0.0.0"
+  },
+  "formFactor": "mobile",
+  "throttling": "simulate",
+  "runs": [
+    {
+      "performance": 1,
+      "accessibility": 1,
+      "lcpMs": 904.6880000000001,
+      "cls": 0,
+      "tbtMs": 0,
+      "fcpMs": 904.6880000000001,
+      "siMs": 904.6880000000001,
+      "totalByteWeight": 204351,
+      "benchmarkIndex": 4325,
+      "longTasks": []
+    },
+    {
+      "performance": 0.98,
+      "accessibility": 1,
+      "lcpMs": 2413.6005999999998,
+      "cls": 0,
+      "tbtMs": 0,
+      "fcpMs": 904.8003000000001,
+      "siMs": 904.8003000000001,
+      "totalByteWeight": 204391,
+      "benchmarkIndex": 4336.5,
+      "longTasks": []
+    },
+    {
+      "performance": 1,
+      "accessibility": 1,
+      "lcpMs": 905.0048999999999,
+      "cls": 0,
+      "tbtMs": 0,
+      "fcpMs": 905.0048999999999,
+      "siMs": 905.0048999999999,
+      "totalByteWeight": 204391,
+      "benchmarkIndex": 4328.5,
+      "longTasks": []
+    }
+  ],
+  "medianRun": 0,
+  "assertions": [
+    {
+      "id": "performance",
+      "threshold": ">= 0.95",
+      "actual": 1,
+      "scope": "median",
+      "pass": true
+    },
+    {
+      "id": "lcp",
+      "threshold": "< 2500",
+      "actual": 904.6880000000001,
+      "scope": "median",
+      "pass": true
+    },
+    {
+      "id": "cls",
+      "threshold": "=== 0",
+      "actual": [
+        0,
+        0,
+        0
+      ],
+      "scope": "every-run",
+      "pass": true
+    },
+    {
+      "id": "accessibility",
+      "threshold": ">= 0.95",
+      "actual": 1,
+      "scope": "median",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

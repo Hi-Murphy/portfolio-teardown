@@ -71,6 +71,7 @@ describe('site axe summary', () => {
       'project-case-study',
       'project-detail',
       'project-flows-step1',
+      'project-drawer-tour',
       'project-no-webgl',
     ]);
   });

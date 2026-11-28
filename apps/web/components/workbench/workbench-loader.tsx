@@ -21,6 +21,7 @@ export function WorkbenchLoader({ slug }: { readonly slug: string }) {
     const controller = new AbortController();
     const signal = controller.signal;
     const root = rootRef.current?.closest<HTMLElement>('[data-site-workbench]') ?? null;
+    const stage = root?.querySelector<HTMLElement>('[data-site-stage]') ?? null;
     const rail = root?.querySelector<HTMLElement>('[data-site-rail]') ?? null;
     const drawer = root?.querySelector<HTMLElement>('[data-site-drawer-slot]') ?? null;
     const control = root?.querySelector<HTMLButtonElement>('[data-site-control="explore-3d"]');
@@ -40,7 +41,10 @@ export function WorkbenchLoader({ slug }: { readonly slug: string }) {
           if (LoadedWorkbenchClient === null || signal.aborted) return;
 
           startTransition(() =>
-            setWorkbench(() => ({ Client: LoadedWorkbenchClient, targets: { rail, drawer } })),
+            setWorkbench(() => ({
+              Client: LoadedWorkbenchClient,
+              targets: { stage, rail, drawer },
+            })),
           );
         } catch {
           if (!signal.aborted) {
